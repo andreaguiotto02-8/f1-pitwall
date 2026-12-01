@@ -1,0 +1,306 @@
+/* F1 Pitwall — tema scuro "muretto box", pensato prima di tutto per il telefono in verticale */
+:root {
+  --sfondo: #0b0d10;
+  --pannello: #12161b;
+  --pannello-2: #181d24;
+  --bordo: #232a33;
+  --testo: #e6e9ee;
+  --tenue: #8a94a3;
+  --viola: #b36bff;
+  --verde: #2fd36b;
+  --giallo: #f5c518;
+  --rosso: #ff3b3b;
+  --blu: #3fa9f5;
+  --stato: var(--verde);
+  --num: "JetBrains Mono", "Cascadia Mono", "Roboto Mono", Consolas, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* colore dello stato pista */
+body[data-stato-pista="verde"]   { --stato: var(--verde); }
+body[data-stato-pista="gialla"]  { --stato: var(--giallo); }
+body[data-stato-pista="vsc"]     { --stato: var(--giallo); }
+body[data-stato-pista="sc"]      { --stato: var(--giallo); }
+body[data-stato-pista="rossa"]   { --stato: var(--rosso); }
+body[data-stato-pista="scacchi"] { --stato: #ffffff; }
+
+.striscia-stato {
+  position: sticky; top: 0; z-index: 6;
+  height: calc(4px + env(safe-area-inset-top)); background: var(--stato); box-shadow: 0 0 14px var(--stato); transition: background .4s;
+}
+body[data-stato-pista="vsc"] .striscia-stato,
+body[data-stato-pista="sc"] .striscia-stato,
+body[data-stato-pista="rossa"] .striscia-stato { animation: lampeggio 1s steps(2) infinite; }
+body[data-stato-pista="scacchi"] .striscia-stato {
+  background: repeating-linear-gradient(90deg, #fff 0 12px, #000 12px 24px); box-shadow: none;
+}
+@keyframes lampeggio { 50% { opacity: .25; } }
+
+/* ---------- testata (fissa in alto) ---------- */
+.testata {
+  position: sticky; top: calc(4px + env(safe-area-inset-top)); z-index: 5;
+  background: #0e1115; border-bottom: 1px solid var(--bordo);
+  padding: 6px 10px 6px;
+}
+.riga { display: flex; align-items: center; gap: 8px; }
+.riga + .riga { margin-top: 6px; }
+.marchio { font-weight: 800; font-size: 16px; letter-spacing: 1.5px; white-space: nowrap; }
+.marchio span { color: var(--rosso); }
+.versione { font: 500 10px var(--num); color: var(--tenue); letter-spacing: 0; margin-left: 4px; }
+
+.selettore {
+  flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--pannello-2); border: 1px solid var(--bordo); border-radius: 8px; padding: 2px; gap: 2px;
+}
+.selettore button {
+  border: 0; background: transparent; color: var(--tenue); border-radius: 6px;
+  padding: 7px 0; font-weight: 700; font-size: 12px; letter-spacing: 1px; cursor: pointer;
+}
+.selettore button.attivo { background: var(--rosso); color: #fff; }
+
+.badge { padding: 3px 7px; border-radius: 3px; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.badge-demo { background: #3a2a00; color: var(--giallo); border: 1px solid #6b5000; }
+.badge-live { background: #002a12; color: var(--verde); border: 1px solid #00632a; }
+
+.sessione { flex: 1; min-width: 0; }
+.sessione #evento { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tenue { color: var(--tenue); font-size: 12px; }
+.sessione .tenue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contatore { text-align: right; }
+.contatore label, .pannello label, .cella label {
+  display: block; color: var(--tenue); font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase;
+}
+.contatore div { font: 700 22px/1.1 var(--num); }
+
+.stato-pista {
+  padding: 4px 8px; border-radius: 4px; font-weight: 800; letter-spacing: .8px; font-size: 11px;
+  color: #000; background: var(--stato); white-space: nowrap;
+}
+body[data-stato-pista="scacchi"] .stato-pista { background: #fff; }
+.meteo { display: flex; gap: 8px; color: var(--tenue); font-size: 11px; overflow: hidden; white-space: nowrap; }
+.meteo b { color: var(--testo); font-family: var(--num); font-weight: 500; }
+.meteo .pioggia { color: var(--blu); }
+.avviso-vista {
+  margin-top: 6px; padding: 6px 8px; border-radius: 4px; background: #10233a; color: #9fd0ff;
+  border: 1px solid #1f4a78; font-size: 12px; cursor: pointer;
+}
+
+/* ---------- impaginazione: una colonna sul telefono ---------- */
+.muretto { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.muretto > *, .riga > *, .riquadro-quali > * { min-width: 0; }
+.meteo { flex: 1; }
+.pannello { background: var(--pannello); border: 1px solid var(--bordo); border-radius: 8px; padding: 8px 10px; }
+.pannello h2 { margin: 0 0 6px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--tenue); font-weight: 700; }
+.tempi { padding: 0; overflow-x: auto; }
+.aiuto { margin: 0; padding: 6px 10px; color: var(--tenue); font-size: 11px; }
+.piede { color: #5d6672; font-size: 11px; text-align: center; padding: 6px 0 14px; }
+
+/* pannelli che servono solo in certe schermate */
+.riquadro-quali { display: none; }
+body[data-vista="qualifiche"] .riquadro-quali { display: grid; }
+body[data-vista="gara"] .lanciati { display: none; }
+body.fonte-live #pannello-demo { display: none; }
+
+/* ---------- classifica ---------- */
+.tabella { width: 100%; border-collapse: collapse; }
+.tabella th {
+  position: sticky; top: 0; background: var(--pannello-2); z-index: 1;
+  text-align: left; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--tenue);
+  font-weight: 700; padding: 7px 4px; border-bottom: 1px solid var(--bordo);
+}
+.tabella td { padding: 0 4px; height: 34px; border-bottom: 1px solid #1a2028; white-space: nowrap; font-size: 13px; }
+.tabella tbody tr { cursor: pointer; }
+.tabella tr.pref { background: #1b2430; box-shadow: inset 4px 0 0 var(--giallo); }
+.tabella tr.rit { opacity: .4; }
+.tabella tr.pos-su td.pos { color: var(--verde); }
+.tabella tr.pos-giu td.pos { color: var(--rosso); }
+/* qualifiche: zona eliminazione */
+.tabella tr.zona-out { background: rgba(255, 59, 59, .09); }
+.tabella tr.zona-out td.pos { color: var(--rosso); }
+.tabella tr.zona-out.pref { background: #2a1d26; }
+.tabella tr.taglio td { border-bottom: 2px dashed var(--rosso); }
+.tabella tr.eliminato { opacity: .45; }
+.tabella tr.eliminato td.pos { text-decoration: line-through; }
+
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; text-align: right; }
+th.num { text-align: right; }
+.centro, th.centro { text-align: center; }
+.pos { font: 700 14px var(--num); width: 26px; text-align: center; }
+th.pos { text-align: center; }
+.cella-pilota { width: 1%; }
+.pilota { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; letter-spacing: .4px; vertical-align: middle; }
+.barra { width: 4px; height: 18px; border-radius: 2px; }
+.stella { color: var(--giallo); font-size: 12px; }
+.numero { color: var(--tenue); font: 11px var(--num); }
+.leader { color: var(--tenue); font-size: 12px; }
+.drs { color: var(--blu); }
+.tend { margin-left: 2px; font-size: 9px; }
+.tend-su { color: var(--verde); }
+.tend-giu { color: var(--rosso); }
+.tend-neutra { color: var(--tenue); }
+.solo-largo { display: none; }
+
+/* colori ufficiali dei tempi */
+.t-viola, .s-viola { color: var(--viola); font-weight: 600; }
+.t-verde, .s-verde { color: var(--verde); }
+.t-giallo, .s-giallo { color: var(--giallo); }
+.t-vuoto { color: var(--testo); }
+.s-vecchio, .s-vuoto { color: #4d5664; }
+.t-cancellato { color: var(--tenue); text-decoration: line-through; }
+
+/* mini barre dei 3 settori (qualifiche) */
+.mini-sett { display: inline-flex; gap: 2px; vertical-align: middle; }
+.mini-sett i { width: 10px; height: 14px; border-radius: 2px; background: #262d37; }
+.mini-sett i.s-viola { background: var(--viola); }
+.mini-sett i.s-verde { background: var(--verde); }
+.mini-sett i.s-giallo { background: var(--giallo); }
+.mini-sett i.s-vecchio { background: #3a424e; }
+
+.tag { font-size: 9px; font-weight: 800; padding: 2px 4px; border-radius: 3px; letter-spacing: .4px; margin-left: 4px; vertical-align: middle; }
+.tag-box { background: var(--rosso); color: #fff; }
+.tag-out { background: #3b1d1d; color: #ff9b9b; }
+.tag-in { background: #24262b; color: #b9c0ca; }
+.tag-garage { background: #1d222a; color: #7b8593; }
+.tag-rit { background: #333; color: #aaa; }
+.tag-fin { background: #fff; color: #000; }
+.tag-lanciato { background: #2a1a40; color: var(--viola); }
+
+/* gomme */
+.gomma { display: inline-flex; align-items: center; gap: 4px; }
+.mescola {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+  border: 3px solid currentColor; font: 800 9px var(--num); background: #0b0d10; flex: none;
+}
+.mescola.piccola { width: 14px; height: 14px; border-width: 2px; font-size: 7px; }
+.m-S { color: #ff3b3b; } .m-M { color: #f5c518; } .m-H { color: #f2f2f2; }
+.m-I { color: #2fd36b; } .m-W { color: #3fa9f5; }
+.eta { color: var(--tenue); font: 12px var(--num); }
+
+/* ---------- pilota preferito ---------- */
+.preferito { border-color: #4a3d10; background: linear-gradient(180deg, #17150e, var(--pannello) 60%); }
+.pref-vuoto { margin: 2px 0; color: var(--tenue); font-size: 13px; }
+.pref-testa { display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--colore); padding-left: 8px; margin-bottom: 8px; }
+.pref-pos { font: 800 26px/1 var(--num); }
+.pref-nome { flex: 1; min-width: 0; font-size: 15px; }
+.pref-nome > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pref-togli {
+  border: 1px solid var(--bordo); background: var(--pannello-2); color: var(--tenue);
+  border-radius: 50%; width: 30px; height: 30px; cursor: pointer; flex: none;
+}
+.pref-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cella { background: var(--pannello-2); border-radius: 6px; padding: 5px 8px; min-width: 0; }
+.cella div { font: 600 14px var(--num); margin: 2px 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.cella small { color: var(--tenue); font-size: 11px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rientro { margin-top: 6px; background: #1a1620; border: 1px solid #2d2440; border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+.rientro small { color: var(--tenue); }
+.pref-lanciato { margin-top: 6px; background: #1a1428; border: 1px solid #36275a; border-radius: 6px; padding: 5px 8px; }
+.pref-lanciato .sett-corso { margin: 3px 0; }
+.pref-giri { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.pref-giri li { background: var(--pannello-2); border-radius: 5px; padding: 3px 4px; text-align: center; min-width: 0; }
+.pref-giri li.vuoto { grid-column: 1 / -1; background: none; text-align: left; padding: 0; }
+.pref-giri .g-num { display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--tenue); font: 10px var(--num); }
+.pref-giri .g-tempo { display: block; font: 600 11px var(--num); letter-spacing: -.3px; }
+.pref-giri .g-delta { display: block; color: var(--tenue); font: 10px var(--num); }
+.pref-giri .g-best .g-tempo { color: var(--verde); }
+.pref-giri .g-lento .g-tempo { color: #6b7482; }
+.pref-giri .g-canc .g-tempo { color: var(--tenue); text-decoration: line-through; }
+
+/* ---------- riquadro qualifiche ---------- */
+.riquadro-quali { grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; border-color: #3a2430; }
+.rq-tempo { grid-row: span 2; padding-right: 10px; border-right: 1px solid var(--bordo); }
+.rq-parti { display: flex; gap: 4px; }
+.rq-parti span { font: 700 11px var(--num); padding: 1px 5px; border-radius: 3px; color: #5d6672; border: 1px solid var(--bordo); }
+.rq-parti .attiva { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.rq-parti .fatta { color: var(--tenue); }
+.rq-orologio { font: 800 30px/1.15 var(--num); text-align: left; }
+.rq-tempo small, .rq-dato small { color: var(--tenue); font-size: 11px; }
+.rq-dato div { font: 700 18px var(--num); text-align: left; }
+.rq-rischio div { font: 600 13px var(--num); color: #ff8a8a; display: flex; flex-wrap: wrap; gap: 6px; }
+.pref-nome-rischio { color: var(--giallo); text-decoration: underline; }
+
+/* ---------- giri lanciati ---------- */
+.lista-lanciati { list-style: none; margin: 0; padding: 0; }
+.lista-lanciati li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #1a2028; flex-wrap: wrap; }
+.lista-lanciati li.pref { background: #1b2430; border-radius: 4px; padding-left: 4px; }
+.lista-lanciati li.vuoto { color: var(--tenue); border: 0; }
+.sett-corso { display: inline-flex; gap: 6px; font: 12px var(--num); }
+.sett-corso .s-vuoto { color: #5d6672; }
+.proiezione { margin-left: auto; font: 12px var(--num); color: var(--tenue); }
+.proiezione b { color: var(--testo); }
+.proiezione b.tend-su { color: var(--verde); }
+.proiezione b.tend-giu { color: var(--rosso); }
+.proiezione b.t-viola { color: var(--viola); }
+
+/* ---------- riferimenti ---------- */
+.riferimenti { display: grid; gap: 2px; }
+.rif { display: grid; grid-template-columns: 1fr auto 70px; gap: 8px; align-items: center; padding: 3px 0; font-size: 13px; border-bottom: 1px solid #1a2028; }
+.rif b { font-size: 12px; text-align: right; }
+.rif-forte { font-weight: 600; }
+
+/* ---------- messaggi ---------- */
+.messaggi { list-style: none; margin: 0; padding: 0; max-height: 38vh; overflow: auto; }
+.msg { display: grid; grid-template-columns: 58px 1fr; gap: 6px; padding: 4px 0 4px 8px; border-left: 3px solid var(--bordo); margin-bottom: 3px; font-size: 12px; }
+.msg time { color: var(--tenue); font: 10px var(--num); padding-top: 1px; }
+.msg-verde { border-color: var(--verde); }
+.msg-giallo { border-color: var(--giallo); }
+.msg-rosso { border-color: var(--rosso); }
+.msg-viola { border-color: var(--viola); }
+.msg-box { border-color: var(--blu); }
+.vuoto { color: var(--tenue); }
+
+/* ---------- comandi demo ---------- */
+.comandi { display: flex; flex-wrap: wrap; gap: 6px; }
+.comandi button {
+  background: var(--pannello-2); color: var(--testo); border: 1px solid var(--bordo); border-radius: 6px;
+  padding: 8px 12px; font: 600 12px var(--num); cursor: pointer;
+}
+.comandi button.attivo { background: var(--blu); border-color: var(--blu); color: #001222; }
+
+/* ---------- telefoni molto stretti ---------- */
+@media (max-width: 360px) {
+  .tabella td { font-size: 12px; padding: 0 3px; }
+  .pilota { font-size: 13px; gap: 4px; }
+  .meteo span:nth-child(4) { display: none; }
+  .selettore button { font-size: 11px; letter-spacing: .5px; }
+}
+
+/* ---------- tablet e computer: due colonne e piu' dati ---------- */
+@media (min-width: 900px) {
+  .testata { padding: 8px 16px; }
+  .muretto {
+    display: grid; gap: 10px; padding: 10px;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas:
+      "tempi pref"
+      "tempi quali"
+      "tempi lanciati"
+      "tempi rif"
+      "tempi msg"
+      "tempi demo"
+      "piede piede";
+    align-items: start;
+  }
+  .tempi { grid-area: tempi; }
+  .preferito { grid-area: pref; }
+  .riquadro-quali { grid-area: quali; }
+  .lanciati { grid-area: lanciati; }
+  .muretto > section:nth-of-type(5) { grid-area: rif; }
+  .messaggi-pannello { grid-area: msg; }
+  #pannello-demo { grid-area: demo; }
+  .piede { grid-area: piede; }
+  .solo-largo { display: table-cell; }
+  .tabella td { padding: 0 8px; }
+  .tabella th { padding: 8px; }
+  .messaggi { max-height: 30vh; }
+}

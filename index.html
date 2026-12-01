@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Muretto box personale per seguire prove libere, qualifiche e gara (modalita' demo con dati inventati)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>F1 Pitwall</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone/icona-192.png">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body data-stato-pista="verde" data-vista="gara">
+  <div class="striscia-stato" aria-hidden="true"></div>
+
+  <header class="testata">
+    <div class="riga riga-1">
+      <div class="marchio">PIT<span>WALL</span><small id="versione" class="versione"></small></div>
+      <nav class="selettore" role="tablist" aria-label="Schermata">
+        <button type="button" role="tab" data-vista="prove">PROVE</button>
+        <button type="button" role="tab" data-vista="qualifiche">QUALI</button>
+        <button type="button" role="tab" data-vista="gara">GARA</button>
+      </nav>
+      <div id="badge-fonte" class="badge badge-demo">DEMO</div>
+    </div>
+    <div class="riga riga-2">
+      <div class="sessione">
+        <div id="evento">—</div>
+        <div id="circuito" class="tenue">—</div>
+      </div>
+      <div class="contatore">
+        <label id="contatore-etichetta">GIRO</label>
+        <div id="contatore">—</div>
+      </div>
+    </div>
+    <div class="riga riga-3">
+      <div id="stato-pista" class="stato-pista">—</div>
+      <div id="meteo" class="meteo"></div>
+    </div>
+    <div id="avviso-vista" class="avviso-vista" hidden></div>
+  </header>
+
+  <main class="muretto">
+    <section id="preferito" class="pannello preferito" aria-label="Pilota preferito"></section>
+
+    <section id="riquadro-quali" class="pannello riquadro-quali" aria-label="Situazione qualifiche"></section>
+
+    <section class="pannello tempi" aria-label="Classifica">
+      <table class="tabella">
+        <thead id="tabella-testa"></thead>
+        <tbody id="tabella-corpo"></tbody>
+      </table>
+      <p class="aiuto">Tocca un pilota per sceglierlo come preferito ★</p>
+    </section>
+
+    <section id="pannello-lanciati" class="pannello lanciati" aria-label="Giri lanciati in corso">
+      <h2>Giri lanciati in corso</h2>
+      <ul id="lanciati" class="lista-lanciati"></ul>
+    </section>
+
+    <section class="pannello" aria-label="Riferimenti">
+      <h2 id="riferimenti-titolo">Settori migliori</h2>
+      <div id="riferimenti" class="riferimenti"></div>
+    </section>
+
+    <section class="pannello messaggi-pannello" aria-label="Direzione gara">
+      <h2>Direzione gara</h2>
+      <ul id="messaggi" class="messaggi"></ul>
+    </section>
+
+    <section id="pannello-demo" class="pannello" aria-label="Simulazione">
+      <h2>Simulazione · dati inventati</h2>
+      <div id="comandi-demo" class="comandi"></div>
+    </section>
+
+    <footer class="piede">
+      <span id="piede-versione"></span> · uso personale · nessun dato ufficiale nella versione pubblica
+    </footer>
+  </main>
+
+  <script src="js/versione.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/demo-comune.js"></script>
+  <script src="js/demo-gara.js"></script>
+  <script src="js/demo-tempi.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/interfaccia.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
