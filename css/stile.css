@@ -71,6 +71,8 @@ body[data-stato-pista="scacchi"] .striscia-stato {
 
 .badge { padding: 3px 7px; border-radius: 3px; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
 .badge-demo { background: #3a2a00; color: var(--giallo); border: 1px solid #6b5000; }
+.badge-diff { background: #1a1f3a; color: #9fb4ff; border: 1px solid #3a4585; cursor: pointer; }
+.badge-demo { cursor: pointer; }
 .badge-live { background: #002a12; color: var(--verde); border: 1px solid #00632a; }
 
 .sessione { flex: 1; min-width: 0; }
@@ -282,6 +284,7 @@ th.pos { text-align: center; }
     display: grid; gap: 10px; padding: 10px;
     grid-template-columns: minmax(0, 1fr) 380px;
     grid-template-areas:
+      "barra barra"
       "tempi pref"
       "tempi quali"
       "tempi lanciati"
@@ -291,6 +294,7 @@ th.pos { text-align: center; }
       "piede piede";
     align-items: start;
   }
+  .barra-diff { grid-area: barra; }
   .tempi { grid-area: tempi; }
   .preferito { grid-area: pref; }
   .riquadro-quali { grid-area: quali; }
@@ -304,3 +308,34 @@ th.pos { text-align: center; }
   .tabella th { padding: 8px; }
   .messaggi { max-height: 30vh; }
 }
+
+/* ---------- differita: barra, scelta della sessione, scorrimento ---------- */
+.barra-diff { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: var(--pannello); border: 1px solid var(--bordo); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--tenue); }
+.barra-diff-tasti { display: flex; gap: 6px; }
+.tasto-diff { background: #1a2740; border: 1px solid #2c4a7c; color: #cfe0ff; border-radius: 6px; padding: 7px 11px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tasto-diff:hover { background: #22345a; }
+.tasto-diff.tasto-secondario { background: var(--pannello-2); border-color: var(--bordo); color: var(--tenue); }
+.selettore button:disabled { opacity: .35; }
+.riga-scorri { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--num); font-size: 12px; color: var(--tenue); }
+.riga-scorri input[type=range] { flex: 1; min-width: 0; accent-color: var(--blu); height: 28px; }
+.link { background: none; border: 0; padding: 0; color: var(--blu); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.piede a { color: #7f8ba0; }
+.scelta { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.72); display: flex; align-items: flex-end; justify-content: center; }
+.scelta-scheda { background: var(--pannello); border: 1px solid var(--bordo); border-radius: 12px 12px 0 0; width: 100%; max-width: 640px; max-height: 88vh;
+  display: flex; flex-direction: column; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { .scelta { align-items: center; } .scelta-scheda { border-radius: 12px; } }
+.scelta-testa { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 15px; }
+.scelta-testa b { flex: 1; }
+.scelta-testa select { background: var(--pannello-2); color: var(--testo); border: 1px solid var(--bordo); border-radius: 6px; padding: 6px; font-size: 14px; }
+.scelta-nota { color: var(--tenue); font-size: 12px; margin: 8px 0; }
+.scelta-stato { min-height: 18px; font-size: 13px; color: var(--giallo); margin-bottom: 6px; }
+.scelta-stato.errore { color: #ff8a80; }
+.scelta-lista { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.scelta-lista.occupata { opacity: .45; pointer-events: none; }
+.weekend { border-top: 1px solid var(--bordo); padding: 8px 0; }
+.weekend h3 { margin: 0 0 6px; font-size: 14px; }
+.weekend h3 small { color: var(--tenue); font-weight: 400; margin-left: 6px; }
+.weekend ul { margin: 4px 0 0; padding-left: 18px; }
+.weekend li { margin: 4px 0; }
+.sessioni { display: flex; flex-wrap: wrap; gap: 6px; }

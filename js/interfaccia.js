@@ -95,10 +95,12 @@
 
     scegliVista(vista, aMano) {
       if (!NOMI_VISTE[vista]) return;
+      if (aMano && this.bloccaVista && vista !== this.bloccaVista) return;   // in differita la schermata e' quella della sessione
       this.vista = vista;
       document.body.dataset.vista = vista;
       document.querySelectorAll('.selettore button').forEach((b) => {
         const attivo = b.dataset.vista === vista;
+        b.disabled = !!this.bloccaVista && b.dataset.vista !== this.bloccaVista;
         b.classList.toggle('attivo', attivo);
         b.setAttribute('aria-selected', attivo ? 'true' : 'false');
       });
@@ -157,12 +159,13 @@
         `<span>${m.pioggia ? '<b class="pioggia">PIOGGIA</b>' : 'Asciutto'}</span>`;
 
       const demo = stato.fonte === 'demo';
-      $('#badge-fonte').textContent = demo ? 'DEMO' : 'LIVE';
-      $('#badge-fonte').className = 'badge ' + (demo ? 'badge-demo' : 'badge-live');
-      $('#badge-fonte').title = demo ? 'Dati inventati' : 'Dati da MultiViewer';
+      const diff = stato.fonte === 'differita';
+      $('#badge-fonte').textContent = demo ? 'DEMO' : diff ? 'DIFFERITA' : 'LIVE';
+      $('#badge-fonte').className = 'badge ' + (demo ? 'badge-demo' : diff ? 'badge-diff' : 'badge-live');
+      $('#badge-fonte').title = demo ? 'Dati inventati' : diff ? 'Sessione vera già finita, rigiocata (dati OpenF1)' : 'Dati da MultiViewer';
 
       const avviso = $('#avviso-vista');
-      if (!demo && s.tipo && s.tipo !== this.vista) {
+      if (!demo && !diff && s.tipo && s.tipo !== this.vista) {
         avviso.hidden = false;
         avviso.textContent = `In diretta c'e' ${NOMI_VISTE[s.tipo]}: tocca qui per passare a quella schermata`;
       } else {

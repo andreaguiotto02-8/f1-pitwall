@@ -15,8 +15,10 @@ const FILE_APP = [
   './js/demo-gara.js',
   './js/demo-tempi.js',
   './js/demo.js',
+  './js/differita.js',
   './js/interfaccia.js',
   './js/app.js',
+  './novita.json',
   './icone/icona.svg',
   './icone/icona-192.png',
   './icone/icona-512.png'

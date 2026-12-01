@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="Muretto box personale per seguire prove libere, qualifiche e gara (modalita' demo con dati inventati)">
+  <meta name="description" content="Muretto box personale per seguire prove libere, qualifiche e gara: demo con dati inventati e differita con dati veri di sessioni gia' finite">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -45,6 +45,14 @@
   </header>
 
   <main class="muretto">
+    <div id="barra-diff" class="barra-diff" role="group" aria-label="Sorgente dei dati">
+      <span id="barra-diff-testo">Demo con dati inventati</span>
+      <span class="barra-diff-tasti">
+        <button type="button" id="apri-scelta" class="tasto-diff">▶ Sessioni vere</button>
+        <button type="button" id="torna-demo" class="tasto-diff tasto-secondario" hidden>Torna alla demo</button>
+      </span>
+    </div>
+
     <section id="preferito" class="pannello preferito" aria-label="Pilota preferito"></section>
 
     <section id="riquadro-quali" class="pannello riquadro-quali" aria-label="Situazione qualifiche"></section>
@@ -73,14 +81,39 @@
     </section>
 
     <section id="pannello-demo" class="pannello" aria-label="Simulazione">
-      <h2>Simulazione · dati inventati</h2>
+      <h2 id="titolo-comandi">Simulazione · dati inventati</h2>
       <div id="comandi-demo" class="comandi"></div>
+      <div id="riga-scorri" class="riga-scorri" hidden>
+        <span id="scorri-ora">0:00</span>
+        <input type="range" id="scorri" min="0" max="1000" value="0" step="1" aria-label="Scorri la sessione">
+        <span id="scorri-fine">0:00</span>
+      </div>
     </section>
 
     <footer class="piede">
-      <span id="piede-versione"></span> · uso personale · nessun dato ufficiale nella versione pubblica
+      <span id="piede-versione"></span> · uso personale · <button type="button" id="apri-novita" class="link">Novità</button><br>
+      <small>Sessioni vere: dati di <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> (licenza CC BY-NC-SA 4.0, uso non commerciale). Questa app non è collegata alla Formula 1.</small>
     </footer>
   </main>
+
+  <div id="scelta" class="scelta" hidden role="dialog" aria-modal="true" aria-labelledby="scelta-titolo">
+    <div class="scelta-scheda">
+      <div class="scelta-testa">
+        <b id="scelta-titolo">Sessioni vere già finite</b>
+        <select id="scelta-anno" aria-label="Anno"></select>
+        <button type="button" id="scelta-chiudi" class="tasto-diff tasto-secondario" aria-label="Chiudi">✕</button>
+      </div>
+      <p class="scelta-nota">Scegli un weekend e una sessione: i dati veri si scaricano una volta (circa 20 secondi, gratis, senza abbonamenti) e restano sul telefono. ✓ = già scaricata.</p>
+      <div id="scelta-stato" class="scelta-stato" role="status"></div>
+      <div id="scelta-lista" class="scelta-lista"></div>
+    </div>
+  </div>
+  <div id="novita" class="scelta" hidden role="dialog" aria-modal="true" aria-label="Novità">
+    <div class="scelta-scheda">
+      <div class="scelta-testa"><b>Novità</b><button type="button" id="novita-chiudi" class="tasto-diff tasto-secondario" aria-label="Chiudi">✕</button></div>
+      <div id="novita-lista" class="scelta-lista"></div>
+    </div>
+  </div>
 
   <script src="js/versione.js"></script>
   <script src="js/config.js"></script>
@@ -88,7 +121,9 @@
   <script src="js/demo-gara.js"></script>
   <script src="js/demo-tempi.js"></script>
   <script src="js/demo.js"></script>
+  <script src="js/differita.js"></script>
   <script src="js/interfaccia.js"></script>
   <script src="js/app.js"></script>
+
 </body>
 </html>
