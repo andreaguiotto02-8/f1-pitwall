@@ -39,7 +39,7 @@
   function disegnaComandi(velocita) {
     $('#comandi-demo').innerHTML =
       velocita.map((v) => `<button type="button" data-velocita="${v}">${v}×</button>`).join('') +
-      '<button type="button" id="pausa">❚❚ Pausa</button><button type="button" id="ricomincia">↺ Ricomincia</button>';
+      '<button type="button" id="pausa" aria-label="Pausa" title="Pausa">❚❚</button><button type="button" id="ricomincia" aria-label="Ricomincia" title="Ricomincia">↺</button>';
   }
   $('#comandi-demo').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -70,7 +70,7 @@
     document.body.classList.add('fonte-demo');
     $('#pannello-demo').hidden = false;
     $('#riga-scorri').hidden = true;
-    $('#titolo-comandi').textContent = 'Simulazione · dati inventati';
+    $('#titolo-comandi').textContent = 'Simulazione';
     disegnaComandi(config.demo.velocitaDisponibili);
     barra('Demo con dati inventati', false);
     ui.posizioniPrima = {}; ui.cambiPosizione = {};
@@ -90,7 +90,7 @@
     document.body.classList.add('fonte-differita');
     $('#pannello-demo').hidden = false;
     $('#riga-scorri').hidden = false;
-    $('#titolo-comandi').textContent = 'Replay · sessione vera già finita';
+    $('#titolo-comandi').textContent = 'Replay';
     disegnaComandi(config.differita.velocitaDisponibili);
     ui.bloccaVista = null;
     ui.posizioniPrima = {}; ui.cambiPosizione = {};
@@ -152,7 +152,7 @@
       $('#scelta-lista').innerHTML = lista.map((w, i) => `
         <div class="weekend">
           <h3>${esc(w.titolo)} <small>${esc(nomeMese(w.data))}</small></h3>
-          <div class="sessioni">${w.sessioni.map((s, j) => `<button type="button" class="tasto-diff sess-${esc(s.tipo)}" data-w="${i}" data-s="${j}">${esc(s.nome)}${inMemoria.has(s.chiave) ? ' ✓' : ''}</button>`).join('')}</div>
+          <div class="sessioni">${w.sessioni.map((s, j) => `<button type="button" class="sess-${esc(s.tipo)}" data-w="${i}" data-s="${j}">${esc(s.nome)}${inMemoria.has(s.chiave) ? ' ✓' : ''}</button>`).join('')}</div>
         </div>`).join('');
       $('#scelta-lista').weekend = lista;
     } catch (e) {
@@ -166,7 +166,7 @@
     const righe = [];
     for (const k of chiavi) { const raw = await diff.dallaMemoria(k); if (raw && raw.sessione) righe.push(raw.sessione); }
     $('#scelta-lista').innerHTML = '<div class="weekend"><h3>Già scaricate sul telefono</h3><div class="sessioni">' +
-      righe.map((s) => `<button type="button" class="tasto-diff" data-k="${s.session_key}">${esc(s.country_name)} ${esc(s.year)} · ${esc(diff.nomeSessione(s))} ✓</button>`).join('') + '</div></div>';
+      righe.map((s) => `<button type="button" data-k="${s.session_key}">${esc(s.country_name)} ${esc(s.year)} · ${esc(diff.nomeSessione(s))} ✓</button>`).join('') + '</div></div>';
   }
   async function caricaESuona(sessioneGrezza) {
     if (caricamento) return;
@@ -208,23 +208,31 @@
     if (s) caricaESuona(s.grezza);
   });
 
-  // ---------- novita' ----------
+  // ---------- novita' (si apre da sola una volta per versione: solo le voci di questa versione, max 6) ----------
   async function novita(mostraSeNuova) {
     let lista = [];
     try { const r = await fetch('novita.json?t=' + Date.now(), { cache: 'no-store' }); lista = r.ok ? await r.json() : []; } catch (e) { lista = []; }
-    if (!lista.length) { if (!mostraSeNuova) $('#novita-lista').innerHTML = '<p class="scelta-nota">Nessuna novità per ora.</p>'; }
-    else $('#novita-lista').innerHTML = lista.map((n) => `<div class="weekend"><h3>Versione ${esc(n.ver)} <small>${esc(n.il)}</small></h3><ul>${n.cosa.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`).join('');
     const attuale = lista.find((n) => n.ver === self.PITWALL_VERSIONE);
+    const mostrata = attuale || lista[0];
+    $('#novita-ver').textContent = mostrata ? 'v' + mostrata.ver : '';
+    $('#novita-lista').innerHTML = mostrata ? mostrata.cosa.slice(0, 6).map((c) => `<li>${esc(c)}</li>`).join('') : '<li>Nessuna novità per ora.</li>';
     const vista = localStorage.getItem('pitwall.novita.vista');
     if (!mostraSeNuova || (attuale && vista !== self.PITWALL_VERSIONE)) {
       if (mostraSeNuova && vista === null && !localStorage.getItem('pitwall.vista') && !localStorage.getItem('pitwall.preferito')) { localStorage.setItem('pitwall.novita.vista', self.PITWALL_VERSIONE); return; }
       $('#novita').hidden = false;
+      $('#novita-chiudi').focus();
       localStorage.setItem('pitwall.novita.vista', self.PITWALL_VERSIONE);
     }
   }
+  const chiudiNovita = () => { $('#novita').hidden = true; };
   $('#apri-novita').addEventListener('click', () => novita(false));
-  $('#novita-chiudi').addEventListener('click', () => { $('#novita').hidden = true; });
-  $('#novita').addEventListener('click', (e) => { if (e.target.id === 'novita') $('#novita').hidden = true; });
+  $('#novita-chiudi').addEventListener('click', chiudiNovita);
+  $('#novita').addEventListener('click', (e) => { if (e.target.id === 'novita') chiudiNovita(); });
+  // Esc chiude la finestra aperta; Invio chiude la Novita' (come da guida)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { chiudiNovita(); chiudiScelta(); }
+    else if (e.key === 'Enter' && !$('#novita').hidden) { e.preventDefault(); chiudiNovita(); }
+  });
 
   // ---------- diretta MultiViewer (spenta) ----------
   function avviaLive() {

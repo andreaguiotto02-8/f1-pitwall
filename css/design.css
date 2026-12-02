@@ -1,0 +1,151 @@
+/* =====================================================================
+   STILE COMUNE DELLE APP DI OTTO  -  design.css  (v1, 01/12/2026)
+   Base: programma Simapex per PC (simapex/web/app.css).
+   Dal telefono (Ottoshots) prende solo: misure al tocco, barra in basso,
+   margini sicuri dello schermo.
+   Incolla questo file (o il blocco :root) in testa al CSS di una pagina.
+   Guida completa: DESIGN.md
+   ===================================================================== */
+
+:root{
+  /* --- Sfondi e superfici (dal piu' scuro al piu' chiaro) --- */
+  --bg:#0b0e13;          /* sfondo pagina */
+  --pan2:#10141b;        /* campi di testo, gomme/tessere interne */
+  --track:#0d1117;       /* fondo di barre di avanzamento e indicatori */
+  --top:#0e1218;         /* barra in alto (PC) */
+  --pan:#141922;         /* schede (card) */
+  --hover:#1a212d;       /* riga al passaggio del mouse */
+  --sel:#1d2430;         /* riga/voce selezionata */
+  --pop:#1c2330;         /* finestrelle a comparsa */
+  --btn:#222a37;         /* bottone normale */
+  --pill:#2a3140;        /* etichette a pillola */
+  --neutro:#444c5a;      /* pallini "non ancora controllato" */
+  --line:#262d3a;        /* bordi e separatori */
+
+  /* --- Testo --- */
+  --tx:#eef1f6;          /* testo principale */
+  --mu:#8f9aae;          /* testo secondario, etichette, unita' di misura */
+  --on-ac:#ffffff;       /* testo sopra l'arancione */
+
+  /* --- Colore di marca e colori di stato --- */
+  --ac:#ff5a1f;          /* ARANCIONE SIMAPEX: azione principale, voce attiva */
+  --ok:#2ecc71;          /* verde: tutto bene / meglio */
+  --ko:#ff4d4d;          /* rosso: problema / peggio */
+  --bl:#4aa3ff;          /* blu: informazione / freddo */
+  --ye:#ffc233;          /* giallo: attenzione / caldo */
+
+  /* --- Fondi scuri dei colori di stato (per bottoni, avvisi, esiti) --- */
+  --ok-bg:#12391f;  --ok-line:#1f6b3b;  --ok-tx:#8be0a8;
+  --ko-bg:#3d1717;  --ko-line:#7a2a2a;  --ko-tx:#ffb4b4;
+  --ac-bg:#2b1a10;  --ac-bg2:#3b2410;              /* banner arancione */
+  --al-bg:#3a1010;  --al:#e5332a;                  /* avviso urgente e badge */
+
+  /* --- Raggi degli angoli --- */
+  --r-xs:4px;     /* indicatori sottili */
+  --r-s:8px;      /* campi di testo, voci del menu */
+  --r-m:10px;     /* bottoni, righe di lista, barre */
+  --r-l:12px;     /* finestrelle, tessere interne */
+  --r-xl:14px;    /* schede */
+  --r-xxl:20px;   /* grandi avvisi in sovrimpressione */
+  --r-pill:99px;  /* pillole */
+
+  /* --- Spaziature (scala unica) --- */
+  --s-1:4px;  --s-2:8px;  --s-3:10px;  --s-4:12px;  --s-5:16px;  --s-6:20px;  --s-7:28px;
+
+  /* --- Ombre (poche: le schede NON hanno ombra, solo bordo) --- */
+  --sh-pop:0 10px 40px #000a;                 /* finestrelle */
+  --sh-alert:0 0 60px #f00a;                  /* avviso enorme in pista */
+  --velo:rgba(0,0,0,.8);                       /* fondo dietro le finestre */
+
+  /* --- Caratteri --- */
+  --font:system-ui,"Segoe UI",Arial,sans-serif;
+  --fs-pc:clamp(15px,1.15vw,22px);  /* PC: cresce con lo schermo */
+  --fs-tel:16px;                    /* telefono: mai sotto 16px */
+  --lh:1.4;
+
+  /* --- Tocco (telefono) --- */
+  --tap:48px;          /* altezza minima di qualsiasi cosa si tocca */
+  --tap-pri:52px;      /* bottone principale */
+  --barra-h:64px;      /* barra in basso */
+
+  color-scheme:dark;
+}
+
+/* ---------------- Base ---------------- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:var(--fs-pc)/var(--lh) var(--font)}
+@media (max-width:900px){body{font-size:var(--fs-tel)}}
+.mu{color:var(--mu)}
+.num{font-variant-numeric:tabular-nums}
+.logo{font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.cg{color:var(--mu);font-size:.85em;text-transform:uppercase;letter-spacing:.06em;margin:.8em 0 .2em}
+
+/* ---------------- Scheda ---------------- */
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r-xl);padding:.8em 1em;margin-bottom:.7em}
+.card h2{margin:0 0 .4em;font-size:1.05em}
+
+/* ---------------- Bottoni ---------------- */
+button{font:inherit;color:var(--tx);background:var(--btn);border:1px solid var(--line);border-radius:var(--r-m);padding:.45em .9em;cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--on-ac);font-weight:700}
+button.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+button.ko{background:var(--ko-bg);border-color:var(--ko-line)}
+button.grande{padding:1em 1.4em;font-size:1.1em}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (max-width:900px){button{min-height:var(--tap)}button.pri{min-height:var(--tap-pri)}}
+
+/* ---------------- Campi ---------------- */
+input,select,textarea{font:inherit;color:var(--tx);background:var(--pan2);border:1px solid var(--line);border-radius:var(--r-s);padding:.45em .6em;min-width:0}
+@media (max-width:900px){input,select{min-height:var(--tap)}}
+
+/* ---------------- Pillola ---------------- */
+.pill{display:inline-block;padding:.15em .7em;border-radius:var(--r-pill);font-size:.8em;background:var(--pill);color:var(--tx)}
+.pill.on{background:var(--ok-bg);color:var(--ok)}
+
+/* ---------------- Barra in alto (PC) ---------------- */
+header.top{display:flex;gap:.6em;align-items:center;padding:.4em .8em;background:var(--top);border-bottom:1px solid var(--line)}
+header.top nav{display:flex;gap:.3em}
+header.top nav button{border:0;background:transparent;color:var(--mu);border-radius:var(--r-s);padding:.4em .9em}
+header.top nav button.act{background:var(--ac);color:var(--on-ac)}
+
+/* ---------------- Barra in basso (telefono) ---------------- */
+nav.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:2px;
+  background:color-mix(in srgb,var(--top) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+nav.barra .tab{flex:1;position:relative;min-height:56px;border:0;background:transparent;border-radius:var(--r-m);
+  color:var(--mu);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.barra .tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.barra .tab[aria-current="page"]{color:var(--ac)}
+nav.barra .tab[aria-current="page"] svg{stroke-width:2.4}
+.badge{display:inline-block;min-width:1.4em;padding:0 .35em;border-radius:1em;background:var(--al);color:#fff;font-style:normal;font-size:.8em;font-weight:700;text-align:center}
+nav.barra .tab .badge{position:absolute;top:4px;left:calc(50% + 8px)}
+
+/* ---------------- Avvisi ---------------- */
+.banner{background:var(--ac-bg);border:1px solid var(--ac);border-radius:var(--r-m);padding:.5em .8em}   /* informativo: c'e' qualcosa di nuovo */
+.banner.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-tx)}                          /* esito positivo */
+.banner.avviso{background:var(--al-bg);border:0;border-bottom:2px solid var(--al);border-radius:0;color:#fff;font-size:1.1em;padding:.6em 1em} /* urgente, a tutta larghezza */
+.esito{font-size:1.4em;font-weight:700;padding:.5em .8em;border-radius:var(--r-l);background:var(--btn)}
+.esito.ok{background:var(--ok-bg);color:var(--ok-tx)}.esito.ko{background:var(--ko-bg);color:var(--ko-tx)}
+
+/* ---------------- Finestra "Novita'" ---------------- */
+.velo{position:fixed;inset:0;background:var(--velo);z-index:50;display:flex;align-items:center;justify-content:center}
+.velo[hidden]{display:none}
+.velo .card{max-width:34em;margin:1em;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.velo ul{overflow-y:auto;flex:1 1 auto;min-height:0;margin:8px 0}
+.velo li{margin:.5em 0;font-size:1.1em}
+.velo .pri{flex:0 0 auto}
+
+/* ---------------- Liste e tabelle ---------------- */
+.cr{display:flex;justify-content:space-between;gap:1em;padding:.35em .1em;border-bottom:1px solid var(--line)}
+.cr span{color:var(--mu);white-space:nowrap}
+.lista .voce{padding:.5em;border-radius:var(--r-m);border:1px solid transparent;cursor:pointer}
+.lista .voce:hover{background:var(--hover)}
+.lista .voce.act{border-color:var(--ac);background:var(--sel)}
+table{width:100%;border-collapse:collapse;font-size:.9em}
+td,th{text-align:left;padding:.3em .4em;border-bottom:1px solid var(--line)}
+
+/* ---------------- Barra di avanzamento ---------------- */
+.prog{height:6px;background:var(--track);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--ac)}

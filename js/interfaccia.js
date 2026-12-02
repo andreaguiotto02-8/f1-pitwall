@@ -103,6 +103,7 @@
         b.disabled = !!this.bloccaVista && b.dataset.vista !== this.bloccaVista;
         b.classList.toggle('attivo', attivo);
         b.setAttribute('aria-selected', attivo ? 'true' : 'false');
+        if (attivo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       this.posizioniPrima = {};
       this.cambiPosizione = {};
@@ -161,7 +162,7 @@
       const demo = stato.fonte === 'demo';
       const diff = stato.fonte === 'differita';
       $('#badge-fonte').textContent = demo ? 'DEMO' : diff ? 'DIFFERITA' : 'LIVE';
-      $('#badge-fonte').className = 'badge ' + (demo ? 'badge-demo' : diff ? 'badge-diff' : 'badge-live');
+      $('#badge-fonte').className = 'pill ' + (demo ? 'pill-demo' : diff ? 'pill-diff' : 'pill-live');
       $('#badge-fonte').title = demo ? 'Dati inventati' : diff ? 'Sessione vera già finita, rigiocata (dati OpenF1)' : 'Dati da MultiViewer';
 
       const avviso = $('#avviso-vista');
@@ -176,7 +177,7 @@
         document.querySelectorAll('[data-velocita]').forEach((b) =>
           b.classList.toggle('attivo', Number(b.dataset.velocita) === stato.demo.velocita));
         const pausa = $('#pausa');
-        if (pausa) pausa.textContent = stato.demo.inPausa ? '▶ Riprendi' : '❚❚ Pausa';
+        if (pausa) { pausa.textContent = stato.demo.inPausa ? '▶' : '❚❚'; pausa.title = pausa.ariaLabel = stato.demo.inPausa ? 'Riprendi' : 'Pausa'; }
       }
     },
 
@@ -219,7 +220,7 @@
         else if (p.rientro) tag = '<span class="tag tag-in">IN</span>';
         else if (p.inGarage && !p.eliminato && vista !== 'gara') tag = '<span class="tag tag-garage">BOX</span>';
 
-        const pilota = `<td class="cella-pilota"><span class="pilota"><span class="barra" style="background:${esc(p.colore)}"></span><b>${esc(p.sigla)}</b>${p.sigla === this.preferito ? '<span class="stella">★</span>' : ''}</span>${tag}</td>`;
+        const pilota = `<td class="cella-pilota"><span class="pilota"><span class="colore-team" style="background:${esc(p.colore)}"></span><b>${esc(p.sigla)}</b>${p.sigla === this.preferito ? '<span class="stella">★</span>' : ''}</span>${tag}</td>`;
         const g = p.gomma || {};
         const gomma = `<td><span class="gomma">${mescola(g.mescola)}<span class="eta">${ok(g.giri) ? g.giri : ''}</span></span></td>`;
         const settori = (p.settori || []).map((x) => `<td class="num solo-largo s-${x.stato}">${fmtSett(x.tempo)}</td>`).join('');
@@ -267,9 +268,10 @@
       const piloti = stato.piloti;
       const i = piloti.findIndex((p) => p.sigla === this.preferito);
       if (i < 0) {
-        box.innerHTML = '<p class="pref-vuoto"><span class="stella">★</span> Tocca un pilota nella classifica per sceglierlo come <b>preferito</b>: resta evidenziato e qui vedi distacchi e ultimi giri.</p>';
+        box.hidden = true; box.innerHTML = '';   // nessun preferito: niente scheda (il suggerimento e' sotto la classifica)
         return;
       }
+      box.hidden = false;
       const p = piloti[i];
       const vista = this.vista;
       const s = stato.sessione;
@@ -438,7 +440,7 @@
       const lista = stato.piloti.filter((p) => p.giroLanciato);
       $('#lanciati').innerHTML = lista.length ? lista.map((p) => `
         <li class="${p.sigla === this.preferito ? 'pref' : ''}">
-          <span class="pilota"><span class="barra" style="background:${esc(p.colore)}"></span><b>${esc(p.sigla)}</b></span>
+          <span class="pilota"><span class="colore-team" style="background:${esc(p.colore)}"></span><b>${esc(p.sigla)}</b></span>
           ${this.settoriInCorso(p)}
           ${this.proiezione(stato, p)}
         </li>`).join('') : '<li class="vuoto">Nessuno in giro lanciato</li>';

@@ -1,4 +1,10 @@
 [
+ { "ver": "2.2.0", "il": "2026-12-02", "cosa": [
+   "Nuovo aspetto, uguale a tutte le altre app di Otto: sfondo scuro, schede con bordo sottile e un solo colore forte, l'arancione.",
+   "Sul telefono le tre schermate (Prove, Quali, Gara) sono nella barra in basso, comoda per il pollice. Sul computer sono in alto.",
+   "Velocità, pausa e ricomincia sono ora in alto, sotto «Sessioni vere»: un tocco, senza scorrere la pagina.",
+   "Tutto il resto funziona come prima: demo, sessioni vere, pilota preferito."
+ ] },
  { "ver": "2.1.0", "il": "2026-12-02", "cosa": [
    "Nuovo: «Sessioni vere». Tocca il tasto in alto e scegli un weekend: l'app rigioca prove libere, qualifiche o gara già finite con i tempi veri, le gomme, le soste e i distacchi. Senza abbonamenti.",
    "I dati si scaricano una volta (circa 20 secondi) e restano sul telefono: dopo funzionano anche senza internet. Puoi scorrere la sessione con la barra e cambiare velocità.",

@@ -8,6 +8,7 @@ const FILE_APP = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './css/design.css',
   './css/stile.css',
   './js/versione.js',
   './js/config.js',
