@@ -778,9 +778,13 @@
       const attesa = ultimaRichiesta + pausaMs - Date.now();
       if (attesa > 0) await dormi(attesa);
       ultimaRichiesta = Date.now();
-      const r = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      let r;
+      try { r = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); }
+      catch (e) { throw new Error('Non riesco a contattare OpenF1: controlla internet.'); }
       if (r.status === 429 || r.status === 503) { console.warn('[Pitwall] OpenF1 occupato (' + r.status + '), riprovo'); await dormi(5000 * (tentativo + 1)); continue; }
       if (r.status === 404) return [];
+      // durante una sessione in diretta (e per 30 minuti dopo) l'accesso gratuito puo' essere chiuso
+      if (r.status === 401 || r.status === 403) throw new Error('OpenF1 ora non dà i dati gratis: succede mentre c’è una sessione in diretta. Riprova mezz’ora dopo la fine.');
       if (!r.ok) throw new Error('OpenF1 ha risposto ' + r.status);
       const j = await r.json();
       return Array.isArray(j) ? j : [];
@@ -850,8 +854,18 @@
       const k = sessione.session_key;
       const avanza = avanzamento || (() => {});
       const salvata = await memoria.leggi(k);
-      const recente = ms(sessione.date_end) > Date.now() - 36 * 3600000;
-      if (salvata && salvata.raw && (!recente || Date.now() - salvata.quando < 3600000)) { avanza(1, 1, 'dalla memoria'); return salvata.raw; }
+      // copia completa = scaricata almeno 36 h dopo la fine; una copia presa prima si aggiorna (al massimo una volta l'ora)
+      const completa = salvata && salvata.quando > ms(sessione.date_end) + 36 * 3600000;
+      if (salvata && salvata.raw && (completa || Date.now() - salvata.quando < 3600000)) { avanza(1, 1, 'dalla memoria'); return salvata.raw; }
+      try { return await this.scarica(sessione, avanza); }
+      catch (e) {
+        if (salvata && salvata.raw) return salvata.raw;   // aggiornamento non riuscito: resta buona la copia sul telefono
+        throw e;
+      }
+    },
+
+    async scarica(sessione, avanza) {
+      const k = sessione.session_key;
       const tipo = tipoSessione(sessione);
       const elenco = ENDPOINT.concat(tipo === 'gara' ? ENDPOINT_GARA : []);
       const raw = { sessione, versione: 1 };

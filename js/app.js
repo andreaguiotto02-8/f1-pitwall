@@ -156,7 +156,7 @@
         </div>`).join('');
       $('#scelta-lista').weekend = lista;
     } catch (e) {
-      stato('Non riesco a contattare OpenF1 (serve internet): ' + (e && e.message ? e.message : e) + '. Le sessioni già scaricate (✓) funzionano anche senza rete.', true);
+      stato((e && e.message ? e.message : e) + ' Le sessioni già scaricate (✓) funzionano lo stesso.', true);
       mostraScaricate();
     }
   }

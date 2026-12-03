@@ -1,4 +1,9 @@
 [
+ { "ver": "2.2.1", "il": "2026-12-03", "cosa": [
+   "Una sessione già scaricata si apre sempre, anche se l'aggiornamento dei dati non riesce.",
+   "Le sessioni scaricate poco dopo la fine si completano da sole quando le riapri.",
+   "Se i dati gratis non sono disponibili (per esempio durante una diretta), ora l'app lo dice in parole chiare."
+ ] },
  { "ver": "2.2.0", "il": "2026-12-02", "cosa": [
    "Nuovo aspetto, uguale a tutte le altre app di Otto: sfondo scuro, schede con bordo sottile e un solo colore forte, l'arancione.",
    "Sul telefono le tre schermate (Prove, Quali, Gara) sono nella barra in basso, comoda per il pollice. Sul computer sono in alto.",

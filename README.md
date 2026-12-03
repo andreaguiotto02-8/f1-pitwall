@@ -1,4 +1,4 @@
-# F1 Pitwall (v2.2.0)
+# F1 Pitwall (v2.2.1)
 
 Muretto box personale per seguire prove libere, qualifiche e gara dal telefono.
 
