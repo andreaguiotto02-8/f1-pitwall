@@ -98,8 +98,8 @@
       if (aMano && this.bloccaVista && vista !== this.bloccaVista) return;   // in differita la schermata e' quella della sessione
       this.vista = vista;
       document.body.dataset.vista = vista;
-      document.querySelectorAll('.selettore button').forEach((b) => {
-        const attivo = b.dataset.vista === vista;
+      document.querySelectorAll('.selettore button[data-vista]').forEach((b) => {
+        const attivo = b.dataset.vista === vista && !document.body.classList.contains('in-telemetria');
         b.disabled = !!this.bloccaVista && b.dataset.vista !== this.bloccaVista;
         b.classList.toggle('attivo', attivo);
         b.setAttribute('aria-selected', attivo ? 'true' : 'false');
@@ -121,6 +121,7 @@
     disegna(stato) {
       if (this.tocco) { this.inAttesa = stato; return; }
       this.ultimoStato = stato;
+      if (document.body.classList.contains('in-telemetria')) return;   // schermata nascosta: inutile ridisegnarla
       this.intestazione(stato);
       this.tabella(stato);
       this.schedaPreferito(stato);

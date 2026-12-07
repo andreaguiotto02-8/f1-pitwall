@@ -849,6 +849,9 @@
 
     async inMemoria() { return new Set(await memoria.chiavi()); },
 
+    // richiesta singola, con lo stesso passo lento (usata anche dalla telemetria)
+    chiedi(endpoint, parametri) { return chiedi(this.base, endpoint, parametri, this.pausaMs); },
+
     // scarica (o prende dalla memoria) una sessione; avanzamento(fatti, totale, testo)
     async carica(sessione, avanzamento) {
       const k = sessione.session_key;

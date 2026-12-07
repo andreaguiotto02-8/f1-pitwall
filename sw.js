@@ -18,6 +18,8 @@ const FILE_APP = [
   './js/demo.js',
   './js/differita.js',
   './js/interfaccia.js',
+  './js/telemetria-dati.js',
+  './js/telemetria.js',
   './js/app.js',
   './novita.json',
   './icone/icona.svg',

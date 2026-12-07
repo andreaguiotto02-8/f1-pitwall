@@ -1,4 +1,10 @@
 [
+ { "ver": "2.3.0", "il": "2026-12-07", "cosa": [
+   "Nuova schermata «Telemetria»: confronta i giri di due piloti in qualsiasi sessione già finita. Si apre già sull'ultima qualifica, con i due più veloci.",
+   "Grafici di velocità, distacco, acceleratore, freno e marcia: trascina il dito e vedi i valori, anche sulla mappa della pista.",
+   "Riepilogo semplice: settori, velocità massima e i 3 punti dove si guadagna o si perde.",
+   "Se incolli la tua chiave gratuita di Gemini, il confronto viene spiegato a parole."
+ ] },
  { "ver": "2.2.1", "il": "2026-12-03", "cosa": [
    "Una sessione già scaricata si apre sempre, anche se l'aggiornamento dei dati non riesce.",
    "Le sessioni scaricate poco dopo la fine si completano da sole quando le riapri.",

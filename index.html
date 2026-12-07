@@ -33,6 +33,9 @@
         <button type="button" class="tab" role="tab" data-vista="gara">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4-5.5"/></svg><span>Gara</span>
         </button>
+        <button type="button" class="tab" role="tab" id="tab-tele">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v16h17M6.5 15l3.5-6 3.5 4 5-7"/></svg><span>Telemetria</span>
+        </button>
       </nav>
       <button type="button" id="badge-fonte" class="pill pill-demo" title="Sessioni vere">DEMO</button>
     </div>
@@ -106,6 +109,45 @@
     </footer>
   </main>
 
+  <!-- telemetria: confronto di due giri di una sessione gia' finita -->
+  <main id="telemetria" class="tele" hidden>
+    <section class="card tl-scelta" aria-label="Cosa confrontare">
+      <button type="button" id="tl-sessione"><span id="tl-sessione-testo">Scegli la sessione</span> ▾</button>
+      <div id="tl-piloti" hidden>
+        <div class="tl-pilota"><i class="tl-punto a"></i><select id="tl-pil-0" aria-label="Primo pilota"></select><select id="tl-giro-0" aria-label="Giro del primo pilota"></select></div>
+        <div class="tl-pilota"><i class="tl-punto b"></i><select id="tl-pil-1" aria-label="Secondo pilota"></select><select id="tl-giro-1" aria-label="Giro del secondo pilota"></select></div>
+      </div>
+    </section>
+    <div id="tl-stato" class="banner tl-stato" role="status" hidden><span id="tl-stato-testo"></span> <button type="button" id="tl-riprova" hidden>Riprova</button></div>
+    <div id="tl-risultato" class="tl-risultato" hidden>
+      <section class="card tl-riepilogo" aria-label="Riepilogo">
+        <h2 id="tl-titolo"></h2>
+        <table id="tl-tabella" class="num"></table>
+        <h3 class="cg">Dove si fa la differenza</h3>
+        <ul id="tl-punti" class="tl-punti"></ul>
+        <h3 class="cg">Spiegazione di Gemini</h3>
+        <p id="tl-gemini-testo" class="tl-gemini-testo" role="status"></p>
+        <button type="button" id="tl-gemini-vai" class="pri">Spiega con Gemini</button>
+        <form id="tl-gemini-modulo" hidden autocomplete="off">
+          <p class="mu piccolo">Serve la tua chiave gratuita di Gemini (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>). Si incolla una volta, resta solo su questo dispositivo e va solo a Google.</p>
+          <div class="tl-chiave"><input type="password" id="tl-gemini-chiave" placeholder="Incolla la chiave" aria-label="Chiave Gemini" autocomplete="off"><button type="submit">Salva</button></div>
+        </form>
+        <button type="button" id="tl-gemini-cambia" class="link piccolo" hidden>Cambia chiave</button>
+        <p id="tl-note" class="mu piccolo"></p>
+      </section>
+      <section class="card tl-mappa-card" aria-label="Mappa della pista">
+        <h2>Chi è più veloce, e dove</h2>
+        <div id="tl-mappa" class="tl-mappa"></div>
+        <div id="tl-legenda" class="tl-legenda mu piccolo"></div>
+      </section>
+      <section class="card tl-grafici-card" aria-label="Grafici">
+        <div id="tl-valori" class="tl-valori" aria-live="off"></div>
+        <div id="tl-grafici" class="tl-grafici" tabindex="0" aria-label="Grafici dei due giri: trascina, oppure usa le frecce"></div>
+      </section>
+    </div>
+    <footer class="piede mu"><small>Telemetria di sessioni già finite: dati di <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> (licenza CC BY-NC-SA 4.0, uso non commerciale). Questa app non è collegata alla Formula 1.</small></footer>
+  </main>
+
   <!-- scelta della sessione vera -->
   <div id="scelta" class="velo" hidden role="dialog" aria-modal="true" aria-labelledby="scelta-titolo">
     <div class="card scelta-scheda">
@@ -114,7 +156,7 @@
         <select id="scelta-anno" aria-label="Anno"></select>
         <button type="button" id="scelta-chiudi" aria-label="Chiudi">✕</button>
       </div>
-      <p class="scelta-nota mu">Scegli un weekend e una sessione: i dati si scaricano una volta (circa 20 secondi) e restano sul telefono. ✓ = già scaricata.</p>
+      <p id="scelta-nota" class="scelta-nota mu">Scegli un weekend e una sessione: i dati si scaricano una volta (circa 20 secondi) e restano sul telefono. ✓ = già scaricata.</p>
       <div id="scelta-stato" class="scelta-stato" role="status"></div>
       <div id="scelta-lista" class="scelta-lista"></div>
     </div>
@@ -137,6 +179,8 @@
   <script src="js/demo.js"></script>
   <script src="js/differita.js"></script>
   <script src="js/interfaccia.js"></script>
+  <script src="js/telemetria-dati.js"></script>
+  <script src="js/telemetria.js"></script>
   <script src="js/app.js"></script>
 
 </body>

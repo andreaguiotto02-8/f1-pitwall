@@ -334,3 +334,77 @@ th.pos { text-align: center; }
   .comandi { gap: var(--s-1); }
   .comandi button { padding: .45em .5em; min-width: 44px; flex: 1 1 0; }
 }
+
+/* ---------- telemetria (primo pilota = blu, secondo = giallo: colori della guida, uguali ovunque) ---------- */
+body.in-telemetria .muretto, body.in-telemetria .riga-2, body.in-telemetria .riga-3,
+body.in-telemetria #badge-fonte, body.in-telemetria #avviso-vista { display: none !important; }
+body.in-telemetria .striscia-stato { background: var(--line); animation: none; }
+.tele { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-3); max-width: 640px; margin: 0 auto; }
+.tele > *, .tl-risultato > * { min-width: 0; }
+.tl-scelta { display: flex; flex-direction: column; gap: var(--s-2); }
+.tl-scelta > button { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); text-align: left; font-weight: 700; }
+#tl-piloti { display: flex; flex-direction: column; gap: var(--s-2); }
+.tl-pilota { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-2); align-items: center; }
+.tl-pilota select { padding-left: var(--s-2); padding-right: var(--s-1); }
+.tl-punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--neutro); margin-right: var(--s-1); flex: none; }
+.tl-punto.a { background: var(--bl); }
+.tl-punto.b { background: var(--ye); }
+.tl-stato.errore { background: var(--ko-bg); border-color: var(--ko-line); color: var(--ko-tx); }
+.tl-risultato { display: flex; flex-direction: column; gap: var(--s-3); }
+.tl-riepilogo h2 { font-size: 1.25em; }
+.tl-riepilogo table td, .tl-riepilogo table thead th { text-align: right; white-space: nowrap; }
+.tl-riepilogo table th[scope="row"] { color: var(--mu); font-weight: 400; }
+.tl-meglio { color: var(--ok); font-weight: 800; }
+.tl-punti { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.tl-punti button { width: 100%; display: flex; gap: var(--s-3); align-items: flex-start; text-align: left; }
+.tl-punti button span, .tl-punti small { display: block; }
+.tl-num { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--bg); }
+.tl-num.a { background: var(--bl); }
+.tl-num.b { background: var(--ye); }
+.tl-gemini-testo { white-space: pre-line; margin: 0 0 var(--s-2); }
+.tl-gemini-testo:empty { display: none; }
+.tl-chiave { display: flex; gap: var(--s-2); }
+.tl-chiave input { flex: 1; }
+.tl-mappa { touch-action: pan-y; cursor: crosshair; }
+.tl-mappa svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+.tl-mappa text, .tl-grafici text { fill: var(--mu); font-size: 11px; }
+.tl-tratto { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke: var(--neutro); }
+.tl-tratto.a { stroke: var(--bl); }
+.tl-tratto.b { stroke: var(--ye); }
+.tl-traguardo { stroke: var(--tx); stroke-width: 4; }
+.tl-fine-settore { stroke: var(--mu); stroke-width: 2; }
+.tl-segno circle { fill: var(--pan); stroke: var(--tx); stroke-width: 1.5; }
+.tl-mappa .tl-segno text { fill: var(--tx); font-size: 10px; font-weight: 800; }
+.tl-qui { fill: var(--ac); stroke: var(--tx); stroke-width: 2; }
+.tl-legenda { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-2); }
+.tl-grafici-card { padding-top: 0; }
+.tl-valori { position: sticky; top: var(--tl-top, 50px); z-index: 2; background: var(--pan); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.tl-dove { display: flex; justify-content: space-between; gap: var(--s-2); }
+.tl-valori table { font-size: .9em; }
+.tl-valori th, .tl-valori td { text-align: right; padding: 1px var(--s-1); border: 0; white-space: nowrap; }
+.tl-valori thead th { color: var(--mu); font-weight: 400; font-size: .8em; }
+.tl-valori th[scope="row"] { text-align: left; }
+.tl-grafici { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.tl-grafici figure { margin: var(--s-3) 0 0; }
+.tl-grafici figcaption { font-weight: 700; margin-bottom: 2px; }
+.tl-grafici figcaption small { font-weight: 400; }
+.tl-grafici svg { display: block; overflow: visible; }
+.tl-linea { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.tl-linea.a { stroke: var(--bl); }
+.tl-linea.b { stroke: var(--ye); }
+.tl-linea.d { stroke: var(--tx); }
+.tl-freno.a { fill: var(--bl); }
+.tl-freno.b { fill: var(--ye); }
+.tl-guida { stroke: var(--line); stroke-width: 1; }
+.tl-confine { stroke: var(--neutro); stroke-width: 1; stroke-dasharray: 3 3; }
+.tl-cursore { stroke: var(--ac); stroke-width: 1.5; }
+@media (max-width: 900px) { .tl-riepilogo table { font-size: 1em; } }
+@media (min-width: 901px) {
+  .tele { max-width: 1500px; }
+  .tl-scelta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  #tl-piloti { flex-direction: row; flex-wrap: wrap; flex: 1; gap: var(--s-5); }
+  .tl-risultato { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto 1fr; grid-template-areas: "grafici mappa" "grafici riepilogo"; align-items: start; }
+  .tl-grafici-card { grid-area: grafici; }
+  .tl-mappa-card { grid-area: mappa; }
+  .tl-riepilogo { grid-area: riepilogo; }
+}

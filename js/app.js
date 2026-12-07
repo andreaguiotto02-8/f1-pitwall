@@ -10,6 +10,7 @@
   const config = window.PITWALL_CONFIG;
   const ui = window.PitwallUI;
   const diff = window.PitwallDifferita;
+  const tele = window.PitwallTelemetria;
   const parametri = new URLSearchParams(location.search);
   const VISTE = ['prove', 'qualifiche', 'gara'];
   const $ = (s) => document.querySelector(s);
@@ -184,13 +185,19 @@
       $('#scelta-lista').classList.remove('occupata');
     }
   }
-  function apriScelta() {
+  // la stessa finestra serve al replay e alla telemetria: con "usa" la sessione scelta va a chi l'ha chiesta
+  let usaScelta = null;
+  const NOTA_REPLAY = $('#scelta-nota').textContent;
+  function apriScelta(usa) {
+    usaScelta = typeof usa === 'function' ? usa : null;
+    $('#scelta-nota').textContent = usaScelta ? 'Scegli un weekend e una sessione già finita da analizzare.' : NOTA_REPLAY;
+    stato('');
     scelta.hidden = false;
     if (anno === null) { anno = new Date().getFullYear(); riempiAnni(); }
     mostraWeekend(anno);
   }
   function chiudiScelta() { if (!caricamento) scelta.hidden = true; }
-  $('#apri-scelta').addEventListener('click', apriScelta);
+  $('#apri-scelta').addEventListener('click', () => apriScelta());
   $('#badge-fonte').addEventListener('click', () => { if (config.differita && config.differita.attiva && diff) apriScelta(); });
   $('#scelta-chiudi').addEventListener('click', chiudiScelta);
   scelta.addEventListener('click', (e) => { if (e.target === scelta) chiudiScelta(); });
@@ -200,12 +207,13 @@
     if (!b) return;
     if (b.dataset.k) {
       const raw = await diff.dallaMemoria(b.dataset.k);
-      if (raw) { avviaDifferita(raw, raw.sessione); chiudiScelta(); }
+      if (raw) { if (usaScelta) usaScelta(raw.sessione); else avviaDifferita(raw, raw.sessione); chiudiScelta(); }
       return;
     }
     const lista = $('#scelta-lista').weekend;
     const s = lista && lista[Number(b.dataset.w)] && lista[Number(b.dataset.w)].sessioni[Number(b.dataset.s)];
-    if (s) caricaESuona(s.grezza);
+    if (!s) return;
+    if (usaScelta) { chiudiScelta(); usaScelta(s.grezza); } else caricaESuona(s.grezza);
   });
 
   // ---------- novita' (si apre da sola una volta per versione: solo le voci di questa versione, max 6) ----------
@@ -278,6 +286,19 @@
       })();
     }
   }
+  // ---------- telemetria ----------
+  tele.inizia({
+    attiva: !!(diff && config.differita && config.differita.attiva),
+    scegliSessione: apriScelta,
+    sessioneReplay: () => (fonte && fonte.nome === 'differita' ? fonte.modello.sessione : null),
+    allaChiusura: () => { if (ui.ultimoStato) ui.disegna(ui.ultimoStato); }
+  });
+  // ?tele=11432&a=VER&b=NOR-12 apre direttamente il confronto (sigla o sigla-giro)
+  if (parametri.has('tele')) {
+    const voce = (v) => { const m = /^([A-Z0-9]{2,3})(?:-(\d+))?$/.exec((v || '').toUpperCase()); return m ? { pilota: m[1], giro: m[2] ? Number(m[2]) : 'v' } : null; };
+    tele.apri({ chiave: /^\d+$/.test(parametri.get('tele')) ? parametri.get('tele') : null, voluta: [voce(parametri.get('a')), voce(parametri.get('b'))] });
+  }
+
   novita(true);
   if (parametri.get('scegli') === '1' && diff && config.differita && config.differita.attiva) apriScelta();   // collegamento diretto alla scelta della sessione
 
