@@ -1,24 +1,52 @@
 [
- { "ver": "2.3.0", "il": "2026-12-07", "cosa": [
-   "Nuova schermata «Telemetria»: confronta i giri di due piloti in qualsiasi sessione già finita. Si apre già sull'ultima qualifica, con i due più veloci.",
-   "Grafici di velocità, distacco, acceleratore, freno e marcia: trascina il dito e vedi i valori, anche sulla mappa della pista.",
-   "Riepilogo semplice: settori, velocità massima e i 3 punti dove si guadagna o si perde.",
-   "Se incolli la tua chiave gratuita di Gemini, il confronto viene spiegato a parole."
- ] },
- { "ver": "2.2.1", "il": "2026-12-03", "cosa": [
-   "Una sessione già scaricata si apre sempre, anche se l'aggiornamento dei dati non riesce.",
-   "Le sessioni scaricate poco dopo la fine si completano da sole quando le riapri.",
-   "Se i dati gratis non sono disponibili (per esempio durante una diretta), ora l'app lo dice in parole chiare."
- ] },
- { "ver": "2.2.0", "il": "2026-12-02", "cosa": [
-   "Nuovo aspetto, uguale a tutte le altre app di Otto: sfondo scuro, schede con bordo sottile e un solo colore forte, l'arancione.",
-   "Sul telefono le tre schermate (Prove, Quali, Gara) sono nella barra in basso, comoda per il pollice. Sul computer sono in alto.",
-   "Velocità, pausa e ricomincia sono ora in alto, sotto «Sessioni vere»: un tocco, senza scorrere la pagina.",
-   "Tutto il resto funziona come prima: demo, sessioni vere, pilota preferito."
- ] },
- { "ver": "2.1.0", "il": "2026-12-02", "cosa": [
-   "Nuovo: «Sessioni vere». Tocca il tasto in alto e scegli un weekend: l'app rigioca prove libere, qualifiche o gara già finite con i tempi veri, le gomme, le soste e i distacchi. Senza abbonamenti.",
-   "I dati si scaricano una volta (circa 20 secondi) e restano sul telefono: dopo funzionano anche senza internet. Puoi scorrere la sessione con la barra e cambiare velocità.",
-   "La demo con dati inventati c'è ancora: tocca «Torna alla demo». I dati veri sono di OpenF1 e si possono usare solo per uso personale."
- ] }
+ {
+   "ver": "3.0.0",
+   "il": "2026-12-09",
+   "cosa": [
+    "Nuova barra in basso: Home, Gara, Telemetria e Altro. «Apri la gara» è a un tocco.",
+    "Prove e Qualifiche sono nel selettore «Sessione» dentro Gara. Lì trovi anche Messaggi e Record.",
+    "Classifica più semplice; settori e Q1-Q3 sono nella scheda del pilota che segui.",
+    "Spostati: velocità e pausa nel tasto «Velocità»; demo o dati veri sotto Altro.",
+    "Nuovi: tutorial, «Come funziona» e «Annulla». Novità: guarda il pallino su Altro.",
+    "Sul computer l'app è una colonna stretta. Conta in anonimo, sul telefono, le schermate aperte."
+   ]
+ },
+ {
+   "ver": "2.3.0",
+   "il": "2026-12-07",
+   "cosa": [
+    "Nuova schermata «Telemetria»: confronta i giri di due piloti in qualsiasi sessione già finita. Si apre già sull'ultima qualifica, con i due più veloci.",
+    "Grafici di velocità, distacco, acceleratore, freno e marcia: trascina il dito e vedi i valori, anche sulla mappa della pista.",
+    "Riepilogo semplice: settori, velocità massima e i 3 punti dove si guadagna o si perde.",
+    "Se incolli la tua chiave gratuita di Gemini, il confronto viene spiegato a parole."
+   ]
+ },
+ {
+   "ver": "2.2.1",
+   "il": "2026-12-03",
+   "cosa": [
+    "Una sessione già scaricata si apre sempre, anche se l'aggiornamento dei dati non riesce.",
+    "Le sessioni scaricate poco dopo la fine si completano da sole quando le riapri.",
+    "Se i dati gratis non sono disponibili (per esempio durante una diretta), ora l'app lo dice in parole chiare."
+   ]
+ },
+ {
+   "ver": "2.2.0",
+   "il": "2026-12-02",
+   "cosa": [
+    "Nuovo aspetto, uguale a tutte le altre app di Otto: sfondo scuro, schede con bordo sottile e un solo colore forte, l'arancione.",
+    "Sul telefono le tre schermate (Prove, Quali, Gara) sono nella barra in basso, comoda per il pollice. Sul computer sono in alto.",
+    "Velocità, pausa e ricomincia sono ora in alto, sotto «Sessioni vere»: un tocco, senza scorrere la pagina.",
+    "Tutto il resto funziona come prima: demo, sessioni vere, pilota preferito."
+   ]
+ },
+ {
+   "ver": "2.1.0",
+   "il": "2026-12-02",
+   "cosa": [
+    "Nuovo: «Sessioni vere». Tocca il tasto in alto e scegli un weekend: l'app rigioca prove libere, qualifiche o gara già finite con i tempi veri, le gomme, le soste e i distacchi. Senza abbonamenti.",
+    "I dati si scaricano una volta (circa 20 secondi) e restano sul telefono: dopo funzionano anche senza internet. Puoi scorrere la sessione con la barra e cambiare velocità.",
+    "La demo con dati inventati c'è ancora: tocca «Torna alla demo». I dati veri sono di OpenF1 e si possono usare solo per uso personale."
+   ]
+ }
 ]

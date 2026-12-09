@@ -12,6 +12,7 @@ const FILE_APP = [
   './css/stile.css',
   './js/versione.js',
   './js/config.js',
+  './js/uso.js',
   './js/demo-comune.js',
   './js/demo-gara.js',
   './js/demo-tempi.js',

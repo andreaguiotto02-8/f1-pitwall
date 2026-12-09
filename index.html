@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0e13">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Muretto box personale per seguire prove libere, qualifiche e gara: demo con dati inventati e differita con dati veri di sessioni gia' finite">
+  <meta name="description" content="Muretto box personale per seguire prove libere, qualifiche e gara: demo con dati inventati e sessioni vere gia' finite">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,163 +16,244 @@
   <link rel="stylesheet" href="css/design.css">
   <link rel="stylesheet" href="css/stile.css">
 </head>
-<body data-stato-pista="verde" data-vista="gara">
+<body data-stato-pista="verde" data-schermata="home" data-vista="gara">
   <div class="striscia-stato" aria-hidden="true"></div>
 
-  <header class="top testata">
-    <div class="riga riga-1">
-      <div class="logo marchio">PITWALL<small id="versione" class="versione mu"></small></div>
-      <!-- telefono: barra in basso con icone; PC: menu in alto (stesso elemento, cambia solo l'aspetto) -->
-      <nav class="barra selettore" role="tablist" aria-label="Schermata">
-        <button type="button" class="tab" role="tab" data-vista="prove">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span>Prove</span>
-        </button>
-        <button type="button" class="tab" role="tab" data-vista="qualifiche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5M5 4.5h12l-2.5 4 2.5 4H5"/></svg><span>Quali</span>
-        </button>
-        <button type="button" class="tab" role="tab" data-vista="gara">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4-5.5"/></svg><span>Gara</span>
-        </button>
-        <button type="button" class="tab" role="tab" id="tab-tele">
+  <div id="app">
+    <header id="testa">
+      <button type="button" class="ind" id="indietro" aria-label="Indietro" hidden>←</button>
+      <h1 id="titolo">Pitwall</h1>
+      <button type="button" class="ind" id="aiuto" aria-label="Come funziona" data-uso="aiuto">?</button>
+    </header>
+
+    <!-- ============ HOME ============ -->
+    <main id="s-home" class="schermata" data-titolo="Pitwall">
+      <p class="sub" id="home-sopra">Demo · dati inventati</p>
+      <div class="grande" id="home-evento">Gran Premio Demo</div>
+      <p class="sub" id="home-dettaglio">Gara</p>
+      <button type="button" class="pri" id="apri-gara" data-uso="apri-gara">Apri la gara</button>
+      <div class="tessere">
+        <button type="button" class="tessera" data-vai="tele" data-uso="tessera-tele">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v16h17M6.5 15l3.5-6 3.5 4 5-7"/></svg><span>Telemetria</span>
         </button>
-      </nav>
-      <button type="button" id="badge-fonte" class="pill pill-demo" title="Sessioni vere">DEMO</button>
-    </div>
-    <div class="riga riga-2">
-      <div class="sessione">
-        <div id="evento">—</div>
-        <div id="circuito" class="mu piccolo">—</div>
+        <button type="button" class="tessera" id="tessera-vere" data-uso="tessera-vere">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span>Sessioni vere</span>
+        </button>
+        <button type="button" class="tessera" data-sessione="qualifiche" data-uso="tessera-quali">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5M5 4.5h12l-2.5 4 2.5 4H5"/></svg><span>Qualifiche</span>
+        </button>
+        <button type="button" class="tessera" data-sessione="prove" data-uso="tessera-prove">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4-5.5"/></svg><span>Prove libere</span>
+        </button>
       </div>
-      <div class="contatore">
-        <label id="contatore-etichetta">GIRO</label>
-        <div id="contatore" class="num">—</div>
+    </main>
+
+    <!-- ============ GARA (classifica) ============ -->
+    <main id="s-gara" class="schermata" data-titolo="Gara" hidden>
+      <div class="etichetta">Sessione</div>
+      <div class="seg" id="sessione-sel" role="group" aria-label="Sessione">
+        <button type="button" data-vista="prove" data-uso="sessione-prove">Prove</button>
+        <button type="button" data-vista="qualifiche" data-uso="sessione-quali">Qualifiche</button>
+        <button type="button" data-vista="gara" data-uso="sessione-gara">Gara</button>
       </div>
-    </div>
-    <div class="riga riga-3">
-      <div id="stato-pista" class="stato-pista">—</div>
-      <div id="meteo" class="meteo"></div>
-    </div>
-    <div id="avviso-vista" class="banner avviso-vista" hidden></div>
-  </header>
+      <div id="nota-blocco" class="card nota-blocco" hidden>
+        <p>Stai guardando una sessione vera: le altre non sono disponibili.</p>
+        <button type="button" id="blocco-scegli" data-uso="blocco-scegli">Scegli un’altra sessione</button>
+      </div>
+      <div id="avviso-vista" class="banner avviso-vista" role="button" tabindex="0" hidden></div>
 
-  <main class="muretto">
-    <div id="barra-diff" class="card barra-diff" role="group" aria-label="Sorgente dei dati">
-      <span id="barra-diff-testo" class="mu">Demo con dati inventati</span>
-      <span class="barra-diff-tasti">
-        <button type="button" id="apri-scelta" class="pri">▶ Sessioni vere</button>
-        <button type="button" id="torna-demo" hidden>Torna alla demo</button>
-      </span>
-    </div>
+      <section class="card info" aria-label="Sessione in corso">
+        <div class="info-1">
+          <div class="info-nome"><div id="evento">—</div><div id="circuito" class="mu piccolo">—</div></div>
+          <div id="stato-pista" class="stato-pista">—</div>
+        </div>
+        <div class="info-3">
+          <div class="contatore"><label id="contatore-etichetta">GIRO</label><div id="contatore" class="num">—</div></div>
+          <button type="button" id="apri-comandi" data-uso="apri-comandi">Velocità <b id="vel-ora">4×</b></button>
+        </div>
+        <div id="meteo" class="meteo"></div>
+      </section>
 
-    <!-- comandi subito sotto: velocita', pausa, ricomincia a 1 tocco (prima stavano in fondo alla pagina) -->
-    <section id="pannello-demo" class="card comandi-card" aria-label="Comandi">
-      <h2 id="titolo-comandi" class="cg">Simulazione</h2>
+      <div class="seg" id="sotto-sel" role="group" aria-label="Cosa vedere">
+        <button type="button" data-sotto="classifica" data-uso="sotto-classifica">Classifica</button>
+        <button type="button" data-sotto="messaggi" data-uso="sotto-messaggi">Messaggi</button>
+        <button type="button" data-sotto="record" data-uso="sotto-record">Record</button>
+      </div>
+
+      <div id="p-classifica">
+        <section id="preferito" class="card preferito" aria-label="Pilota che segui" hidden></section>
+        <section id="riquadro-quali" class="card riquadro-quali" aria-label="Situazione qualifiche"></section>
+        <section class="card classifica-card" aria-label="Classifica">
+          <div class="cl-testa">
+            <h2 id="titolo-classifica">Classifica</h2>
+            <button type="button" id="modo-distacco" data-uso="modo-distacco" aria-label="Cambia il distacco mostrato">Distacco: dal primo</button>
+          </div>
+          <p class="mu piccolo" id="aiuto-classifica">Tocca un pilota per seguirlo ★</p>
+          <ul id="classifica" class="elenco"></ul>
+          <div id="vuoto-classifica" class="vuoto" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+            <p>Non ci sono ancora piloti da mostrare. Prova la demo o scegli una sessione vera.</p>
+            <button type="button" id="vuoto-demo" data-uso="vuoto-demo">Prova la demo</button>
+            <button type="button" id="vuoto-vere" data-uso="vuoto-vere">Scegli una sessione vera</button>
+          </div>
+          <p class="mu piccolo" id="legenda-gomme">Gomme: S morbida · M media · H dura · I intermedia · W bagnato</p>
+        </section>
+        <section id="pannello-lanciati" class="card lanciati" aria-label="Giri lanciati in corso">
+          <h2>Giri lanciati in corso</h2>
+          <ul id="lanciati" class="lista-lanciati"></ul>
+        </section>
+      </div>
+
+      <div id="p-messaggi" hidden>
+        <section class="card messaggi-pannello" aria-label="Messaggi della direzione gara">
+          <h2>Direzione gara</h2>
+          <ul id="messaggi" class="messaggi"></ul>
+          <div id="vuoto-messaggi" class="vuoto" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+            <p>Nessun messaggio per ora. Arrivano qui bandiere, penalità e avvisi.</p>
+            <button type="button" id="messaggi-torna" data-uso="messaggi-torna">Guarda la classifica</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="p-record" hidden>
+        <section class="card" aria-label="Record">
+          <h2 id="riferimenti-titolo">Settori migliori</h2>
+          <div id="riferimenti" class="riferimenti"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ============ TELEMETRIA ============ -->
+    <main id="s-tele" class="schermata tele" data-titolo="Telemetria" hidden>
+      <section class="card tl-scelta" aria-label="Cosa confrontare">
+        <div class="etichetta">Sessione</div>
+        <button type="button" id="tl-sessione" data-uso="tl-sessione"><span id="tl-sessione-testo">Scegli la sessione</span> <span aria-hidden="true">▾</span></button>
+        <div id="tl-piloti" hidden>
+          <div class="tl-pilota"><i class="tl-punto a"></i><select id="tl-pil-0" aria-label="Primo pilota"></select><select id="tl-giro-0" aria-label="Giro del primo pilota"></select></div>
+          <div class="tl-pilota"><i class="tl-punto b"></i><select id="tl-pil-1" aria-label="Secondo pilota"></select><select id="tl-giro-1" aria-label="Giro del secondo pilota"></select></div>
+        </div>
+      </section>
+      <div id="tl-stato" class="banner tl-stato" role="status" hidden><span id="tl-stato-testo"></span> <button type="button" id="tl-riprova" data-uso="tl-riprova" hidden>Riprova</button></div>
+      <div id="tl-vuoto" class="vuoto" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v16h17M6.5 15l3.5-6 3.5 4 5-7"/></svg>
+        <p>Confronta due giri di una sessione già finita e vedi dove uno guadagna.</p>
+        <button type="button" class="pri" id="tl-vuoto-scegli" data-uso="tl-vuoto-scegli">Scegli una sessione</button>
+      </div>
+      <div id="tl-risultato" class="tl-risultato" hidden>
+        <section class="card tl-riepilogo" aria-label="Riepilogo">
+          <h2 id="tl-titolo"></h2>
+          <table id="tl-tabella" class="num"></table>
+          <h3 class="cg">Dove si fa la differenza</h3>
+          <ul id="tl-punti" class="tl-punti"></ul>
+          <h3 class="cg">Spiegazione di Gemini</h3>
+          <p id="tl-gemini-testo" class="tl-gemini-testo" role="status"></p>
+          <button type="button" id="tl-gemini-vai" class="pri" data-uso="tl-gemini-vai">Spiega con Gemini</button>
+          <form id="tl-gemini-modulo" hidden autocomplete="off">
+            <p class="mu piccolo">Incolla la tua chiave gratuita di Gemini. Resta solo su questo telefono.</p>
+            <a class="bottone-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Dove trovo la chiave</a>
+            <div class="tl-chiave"><input type="password" id="tl-gemini-chiave" placeholder="Incolla la chiave" aria-label="Chiave Gemini" autocomplete="off"><button type="submit" data-uso="tl-chiave-salva">Salva la chiave</button></div>
+          </form>
+          <button type="button" id="tl-gemini-cambia" class="link piccolo" data-uso="tl-chiave-cambia" hidden>Cambia chiave</button>
+          <ul id="tl-note" class="tl-note mu piccolo"></ul>
+        </section>
+        <section class="card tl-mappa-card" aria-label="Mappa della pista">
+          <h2>Chi è più veloce, e dove</h2>
+          <div id="tl-mappa" class="tl-mappa"></div>
+          <div id="tl-legenda" class="tl-legenda mu piccolo"></div>
+        </section>
+        <section class="card tl-grafici-card" aria-label="Grafici">
+          <div id="tl-valori" class="tl-valori" aria-live="off"></div>
+          <div id="tl-grafici" class="tl-grafici" tabindex="0" aria-label="Grafici dei due giri: trascina, oppure usa le frecce"></div>
+        </section>
+      </div>
+      <footer class="piede mu"><small>Dati di OpenF1, solo sessioni già finite.</small></footer>
+    </main>
+
+    <!-- ============ ALTRO ============ -->
+    <main id="s-altro" class="schermata" data-titolo="Altro" hidden>
+      <button type="button" class="riga" data-vai="come" data-uso="altro-come">Come funziona<span>›</span></button>
+      <button type="button" class="riga" data-vai="nov" data-uso="altro-novita"><b>Novità</b><i class="pallino" id="pallino-riga" hidden></i><span>›</span></button>
+      <button type="button" class="riga" data-vai="dati" data-uso="altro-dati">Demo o dati veri<span id="altro-dati-ora">Demo</span></button>
+      <button type="button" class="riga" data-vai="uso" data-uso="altro-uso">Uso personale e fonti<span>›</span></button>
+      <p class="mu piccolo versione-riga" id="versione-altro"></p>
+    </main>
+
+    <!-- ============ SOTTO-SCHERMATE DI ALTRO ============ -->
+    <main id="s-nov" class="schermata" data-titolo="Novità" hidden>
+      <p class="sub" id="nov-ver"></p>
+      <ul id="novita-lista" class="lista-nov"></ul>
+      <div id="nov-vuoto" class="vuoto" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.400 3 1.200-6L3.300 9.300l6.100-.7z"/></svg>
+        <p>Non riesco a leggere le novità. Controlla la rete e riprova.</p>
+        <button type="button" class="pri" id="nov-riprova" data-uso="nov-riprova">Riprova</button>
+      </div>
+    </main>
+
+    <main id="s-dati" class="schermata" data-titolo="Demo o dati veri" hidden>
+      <p class="sub" id="dati-ora">Ora vedi la demo con dati inventati.</p>
+      <button type="button" class="riga" id="dati-demo" data-uso="dati-demo">Demo con dati inventati<span id="dati-demo-v"></span></button>
+      <button type="button" class="riga" id="dati-vere" data-uso="dati-vere">Sessione vera già finita<span id="dati-vere-v"></span></button>
+      <button type="button" class="pri" id="dati-scegli" data-uso="dati-scegli">Scegli una sessione vera</button>
+    </main>
+
+    <main id="s-uso" class="schermata" data-titolo="Uso personale e fonti" hidden>
+      <div class="scheda">App per uso personale. Non è collegata alla Formula 1.</div>
+      <div class="scheda">Le sessioni vere usano i dati di OpenF1, solo per uso non commerciale (CC BY-NC-SA 4.0).</div>
+      <div class="scheda">L’app conta quali schermate apri, mai nomi, cifre o testi. I numeri restano sul telefono.</div>
+      <a class="riga" href="https://openf1.org" target="_blank" rel="noopener noreferrer">Apri il sito di OpenF1<span>›</span></a>
+    </main>
+
+    <!-- ============ SESSIONI VERE (scelta) ============ -->
+    <main id="s-scelta" class="schermata" data-titolo="Sessioni vere" hidden>
+      <div class="scelta-testa">
+        <label for="scelta-anno">Anno</label>
+        <select id="scelta-anno" aria-label="Anno"></select>
+      </div>
+      <p id="scelta-nota" class="scelta-nota mu">Scegli una sessione: si scarica una volta (circa 20 secondi). ✓ = già sul telefono.</p>
+      <div id="scelta-stato" class="scelta-stato" role="status"></div>
+      <button type="button" id="scelta-riprova" data-uso="scelta-riprova" hidden>Riprova</button>
+      <div id="scelta-lista" class="scelta-lista"></div>
+    </main>
+
+    <nav class="barra" aria-label="Sezioni" id="barra">
+      <button type="button" class="tab" data-v="home" data-uso="barra-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></button>
+      <button type="button" class="tab" data-v="gara" data-uso="barra-gara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5M5 4.5h12l-2.5 4 2.5 4H5"/></svg><span>Gara</span></button>
+      <button type="button" class="tab" data-v="tele" data-uso="barra-tele" id="tab-tele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v16h17M6.5 15l3.5-6 3.5 4 5-7"/></svg><span>Telemetria</span></button>
+      <button type="button" class="tab" data-v="altro" data-uso="barra-altro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Altro</span><i class="pallino pallino-tab" id="pallino-altro" hidden></i></button>
+    </nav>
+  </div>
+
+  <!-- velocita', pausa e ricomincia: non stanno piu' sulla schermata principale -->
+  <div class="vela" id="foglio-comandi" hidden>
+    <div class="fg" role="dialog" aria-label="Velocità">
+      <h2 id="titolo-comandi">Velocità</h2>
       <div id="comandi-demo" class="comandi"></div>
       <div id="riga-scorri" class="riga-scorri" hidden>
         <span id="scorri-ora" class="num">0:00</span>
         <input type="range" id="scorri" min="0" max="1000" value="0" step="1" aria-label="Scorri la sessione">
         <span id="scorri-fine" class="num">0:00</span>
       </div>
-    </section>
-
-    <section id="preferito" class="card preferito" aria-label="Pilota preferito"></section>
-
-    <section id="riquadro-quali" class="card riquadro-quali" aria-label="Situazione qualifiche"></section>
-
-    <section class="card tempi" aria-label="Classifica">
-      <table class="tabella">
-        <thead id="tabella-testa"></thead>
-        <tbody id="tabella-corpo"></tbody>
-      </table>
-      <p class="aiuto mu">Tocca un pilota per seguirlo ★</p>
-    </section>
-
-    <section id="pannello-lanciati" class="card lanciati" aria-label="Giri lanciati in corso">
-      <h2>Giri lanciati in corso</h2>
-      <ul id="lanciati" class="lista-lanciati"></ul>
-    </section>
-
-    <section class="card" aria-label="Riferimenti">
-      <h2 id="riferimenti-titolo">Settori migliori</h2>
-      <div id="riferimenti" class="riferimenti"></div>
-    </section>
-
-    <section class="card messaggi-pannello" aria-label="Direzione gara">
-      <h2>Direzione gara</h2>
-      <ul id="messaggi" class="messaggi"></ul>
-    </section>
-
-    <footer class="piede mu">
-      <span id="piede-versione"></span> · uso personale · <button type="button" id="apri-novita" class="link">Novità</button><br>
-      <small>Sessioni vere: dati di <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> (licenza CC BY-NC-SA 4.0, uso non commerciale). Questa app non è collegata alla Formula 1.</small>
-    </footer>
-  </main>
-
-  <!-- telemetria: confronto di due giri di una sessione gia' finita -->
-  <main id="telemetria" class="tele" hidden>
-    <section class="card tl-scelta" aria-label="Cosa confrontare">
-      <button type="button" id="tl-sessione"><span id="tl-sessione-testo">Scegli la sessione</span> ▾</button>
-      <div id="tl-piloti" hidden>
-        <div class="tl-pilota"><i class="tl-punto a"></i><select id="tl-pil-0" aria-label="Primo pilota"></select><select id="tl-giro-0" aria-label="Giro del primo pilota"></select></div>
-        <div class="tl-pilota"><i class="tl-punto b"></i><select id="tl-pil-1" aria-label="Secondo pilota"></select><select id="tl-giro-1" aria-label="Giro del secondo pilota"></select></div>
-      </div>
-    </section>
-    <div id="tl-stato" class="banner tl-stato" role="status" hidden><span id="tl-stato-testo"></span> <button type="button" id="tl-riprova" hidden>Riprova</button></div>
-    <div id="tl-risultato" class="tl-risultato" hidden>
-      <section class="card tl-riepilogo" aria-label="Riepilogo">
-        <h2 id="tl-titolo"></h2>
-        <table id="tl-tabella" class="num"></table>
-        <h3 class="cg">Dove si fa la differenza</h3>
-        <ul id="tl-punti" class="tl-punti"></ul>
-        <h3 class="cg">Spiegazione di Gemini</h3>
-        <p id="tl-gemini-testo" class="tl-gemini-testo" role="status"></p>
-        <button type="button" id="tl-gemini-vai" class="pri">Spiega con Gemini</button>
-        <form id="tl-gemini-modulo" hidden autocomplete="off">
-          <p class="mu piccolo">Serve la tua chiave gratuita di Gemini (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>). Si incolla una volta, resta solo su questo dispositivo e va solo a Google.</p>
-          <div class="tl-chiave"><input type="password" id="tl-gemini-chiave" placeholder="Incolla la chiave" aria-label="Chiave Gemini" autocomplete="off"><button type="submit">Salva</button></div>
-        </form>
-        <button type="button" id="tl-gemini-cambia" class="link piccolo" hidden>Cambia chiave</button>
-        <p id="tl-note" class="mu piccolo"></p>
-      </section>
-      <section class="card tl-mappa-card" aria-label="Mappa della pista">
-        <h2>Chi è più veloce, e dove</h2>
-        <div id="tl-mappa" class="tl-mappa"></div>
-        <div id="tl-legenda" class="tl-legenda mu piccolo"></div>
-      </section>
-      <section class="card tl-grafici-card" aria-label="Grafici">
-        <div id="tl-valori" class="tl-valori" aria-live="off"></div>
-        <div id="tl-grafici" class="tl-grafici" tabindex="0" aria-label="Grafici dei due giri: trascina, oppure usa le frecce"></div>
-      </section>
-    </div>
-    <footer class="piede mu"><small>Telemetria di sessioni già finite: dati di <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> (licenza CC BY-NC-SA 4.0, uso non commerciale). Questa app non è collegata alla Formula 1.</small></footer>
-  </main>
-
-  <!-- scelta della sessione vera -->
-  <div id="scelta" class="velo" hidden role="dialog" aria-modal="true" aria-labelledby="scelta-titolo">
-    <div class="card scelta-scheda">
-      <div class="scelta-testa">
-        <h2 id="scelta-titolo">Sessioni vere già finite</h2>
-        <select id="scelta-anno" aria-label="Anno"></select>
-        <button type="button" id="scelta-chiudi" aria-label="Chiudi">✕</button>
-      </div>
-      <p id="scelta-nota" class="scelta-nota mu">Scegli un weekend e una sessione: i dati si scaricano una volta (circa 20 secondi) e restano sul telefono. ✓ = già scaricata.</p>
-      <div id="scelta-stato" class="scelta-stato" role="status"></div>
-      <div id="scelta-lista" class="scelta-lista"></div>
+      <button type="button" class="pri" id="comandi-chiudi" data-uso="comandi-chiudi">Fatto</button>
     </div>
   </div>
 
-  <!-- Novita': si apre da sola una volta per versione -->
-  <div id="novita" class="velo" hidden role="dialog" aria-modal="true" aria-labelledby="novita-titolo">
-    <div class="card">
-      <h2 id="novita-titolo">Novità <small id="novita-ver" class="mu"></small></h2>
-      <ul id="novita-lista"></ul>
-      <button type="button" id="novita-chiudi" class="pri grande">Ok, ho capito</button>
+  <!-- mini-tutorial: 3 schede, al primo avvio e da Altro > Come funziona -->
+  <div class="vela" id="tutorial" hidden>
+    <div class="fg" role="dialog" aria-label="Come funziona">
+      <svg class="t-ico" id="t-ico" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      <h2 id="t-tit"></h2><p id="t-txt"></p>
+      <div class="punti" id="t-punti"></div>
+      <button type="button" class="pri" id="t-avanti" data-uso="tutorial-avanti">Avanti</button>
+      <button type="button" id="t-salta" data-uso="tutorial-salta">Salta</button>
     </div>
   </div>
+
+  <div id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-annulla" data-uso="toast-annulla">Annulla</button></div>
 
   <script src="js/versione.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/uso.js"></script>
   <script src="js/demo-comune.js"></script>
   <script src="js/demo-gara.js"></script>
   <script src="js/demo-tempi.js"></script>

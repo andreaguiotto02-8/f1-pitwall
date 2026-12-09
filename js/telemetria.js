@@ -31,8 +31,15 @@
     x.classList.toggle('errore', !!errore);
     $('#tl-stato-testo').textContent = testo || '';
     $('#tl-riprova').hidden = !errore;
+    if (errore && window.Uso) window.Uso.errore('telemetria');
+    vuoto();
   }
   let riprova = () => {};
+  // stato vuoto: nessuna sessione scelta e niente in corso -> frase + cosa fare + tasto
+  function vuoto() {
+    const senza = !sessione && !C;
+    $('#tl-vuoto').hidden = !senza || (!$('#tl-stato').hidden && !$('#tl-stato').classList.contains('errore'));
+  }
 
   // ---------- sessione ----------
   async function ultimaQualifica() {
@@ -127,6 +134,7 @@
       riepilogo();
       disegna();
       preparaGemini();
+      if (window.Uso) window.Uso.ok('confronta-giri');
     } catch (e) {
       if (mio === giro) stato((e && e.message) || String(e), true);
     }
@@ -152,13 +160,13 @@
           <small class="mu">${p.settore ? 'settore ' + p.settore + ', ' : ''}a circa ${virgola(p.km, 1)} km dal via</small>
           <small>${esc(p.motivi.join(' e '))}</small></span></button></li>`).join('')
       : '<li class="mu">Nessun punto in cui uno dei due guadagna in modo netto.</li>';
-    const note = ['La telemetria ha circa 4 letture al secondo: distanze e distacco a metà giro sono indicativi.'];
-    if (giroDi(0).fermo || giroDi(1).fermo) note.unshift('Il primo giro di gara parte da fermo: non è un confronto alla pari.');
+    const note = ['I dati hanno circa 4 letture al secondo: i distacchi a metà giro sono indicativi.'];
+    if (giroDi(0).fermo || giroDi(1).fermo) note.unshift('Il primo giro di gara parte da fermo: il confronto non è alla pari.');
     C.avvisi.forEach((a) => note.push(`Nel giro di ${nomi[a.chi]} mancano dei dati intorno al km ${virgola(a.km, 1)}.`));
-    if (!C.confini.length) note.push('Mancano i tempi dei settori: l’allineamento dei due giri è meno preciso.');
+    if (!C.confini.length) note.push('Mancano i tempi dei settori: il confronto è meno preciso.');
     if (C.sincronia === null) note.push('Manca la posizione in pista: il distacco a metà giro può sbagliare di molto.');
-    if (Math.abs(d) > Math.min(C.a.dur, C.b.dur) * 0.07) note.unshift('Uno dei due giri è molto più lento (traffico, rientro ai box o safety car?): il confronto dice poco.');
-    $('#tl-note').textContent = note.join(' ');
+    if (Math.abs(d) > Math.min(C.a.dur, C.b.dur) * 0.07) note.unshift('Uno dei due giri è molto più lento (traffico, box o safety car?): il confronto dice poco.');
+    $('#tl-note').innerHTML = note.map((n) => `<li>${esc(n)}</li>`).join('');
   }
 
   // ---------- grafici ----------
@@ -328,6 +336,7 @@
   }
   async function spiega() {
     const chiave = localStorage.getItem(CHIAVE);
+    if (!sessione || !C) return;
     if (!chiave) { chiediChiave(''); return; }
     const mio = ++gemini, k = chiaveSpiegazione();
     $('#tl-gemini-vai').hidden = true;
@@ -343,25 +352,15 @@
     }
   }
 
-  // ---------- apertura e chiusura della schermata ----------
-  function evidenzia(attiva) {
-    document.querySelectorAll('.selettore button').forEach((b) => {
-      const mia = b.id === 'tab-tele';
-      const si = attiva ? mia : !mia && b.dataset.vista === document.body.dataset.vista;
-      b.classList.toggle('attivo', si);
-      b.setAttribute('aria-selected', si ? 'true' : 'false');
-      if (si) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-    });
-  }
-
+  // ---------- apertura e chiusura della schermata (la barra in basso la gestisce app.js) ----------
+  let aperta = false;
   const api = {
-    get aperta() { return document.body.classList.contains('in-telemetria'); },
+    get aperta() { return aperta; },
 
     inizia(opzioni) {
       opz = opzioni; diff = window.PitwallDifferita;
-      $('#tab-tele').addEventListener('click', () => api.apri());
-      $('.selettore').addEventListener('click', (e) => { if (e.target.closest('button[data-vista]')) api.chiudi(); });
       $('#tl-sessione').addEventListener('click', () => opz.scegliSessione((s) => caricaSessione(s)));
+      $('#tl-vuoto-scegli').addEventListener('click', () => opz.scegliSessione((s) => caricaSessione(s)));
       [0, 1].forEach((i) => {
         $('#tl-pil-' + i).addEventListener('change', (e) => { scelta[i] = { pilota: Number(e.target.value), giro: 'v' }; riempiScelta(); caricaConfronto(); });
         $('#tl-giro-' + i).addEventListener('change', (e) => { scelta[i].giro = e.target.value === 'v' ? 'v' : Number(e.target.value); caricaConfronto(); });
@@ -373,10 +372,17 @@
         e.preventDefault();
         const v = $('#tl-gemini-chiave').value.trim();
         if (v.length < 20 || /\s/.test(v)) { $('#tl-gemini-testo').textContent = 'Non sembra una chiave: copiala tutta e incollala qui.'; return; }
+        const prima = localStorage.getItem(CHIAVE);
         localStorage.setItem(CHIAVE, v);
         $('#tl-gemini-chiave').value = '';
         $('#tl-gemini-modulo').hidden = true;
         $('#tl-gemini-cambia').hidden = false;
+        if (opz.conferma) opz.conferma('Chiave salvata', () => {
+          if (prima) localStorage.setItem(CHIAVE, prima); else localStorage.removeItem(CHIAVE);
+          gemini++;
+          $('#tl-gemini-cambia').hidden = !prima;
+          chiediChiave(prima ? '' : 'Chiave tolta. Incollane un’altra, se vuoi.');
+        });
         spiega();
       });
       collegaCursore();
@@ -386,12 +392,10 @@
 
     // richiesta = { chiave, voluta } dall'indirizzo (?tele=11432&a=VER&b=NOR-12)
     async apri(richiesta) {
-      document.body.classList.add('in-telemetria');
-      $('#telemetria').hidden = false;
-      evidenzia(true);
+      aperta = true;
       fissa();
-      window.scrollTo(0, 0);
-      if (!diff || !opz.attiva) { stato('La telemetria non è disponibile in questa installazione.', false); return; }
+      vuoto();
+      if (!diff || !opz.attiva) { stato('La telemetria non è disponibile in questa versione dell’app.', false); return; }
       const replay = opz.sessioneReplay();
       const replayNuova = replay && replay.session_key !== ultimaReplay ? replay : null;
       if (replay) ultimaReplay = replay.session_key;
@@ -418,18 +422,16 @@
     },
 
     chiudi() {
-      if (!api.aperta) return;
-      document.body.classList.remove('in-telemetria');
-      $('#telemetria').hidden = true;
-      evidenzia(false);
+      if (!aperta) return;
+      aperta = false;
       if (opz.allaChiusura) opz.allaChiusura();
     }
   };
 
   // il riquadro dei valori resta agganciato sotto la testata
   function fissa() {
-    const h = $('.testata');
-    document.documentElement.style.setProperty('--tl-top', (h.offsetTop === 0 ? h.offsetHeight : parseFloat(getComputedStyle(h).top) + h.offsetHeight) + 'px');
+    const h = $('#testa');
+    document.documentElement.style.setProperty('--tl-top', (h.offsetHeight + 4) + 'px');
   }
 
   window.PitwallTelemetria = api;
