@@ -348,7 +348,16 @@
         if (!D) return;
         fasi.forEach((f, q) => {
           const ufficiale = numero(D[q]);
-          if (ufficiale === null) return;
+          if (ufficiale === null) {
+            // nessun tempo ufficiale in questa fase, ma il pilota ne ha in un'altra (risultato affidabile): i giri chiusi dopo la
+            // bandiera rossa non contano (es. Abu Dhabi 2026, Q2 di BOR). Solo qualifiche, e solo se la fase e' una di quelle vere.
+            if (tipo === 'qualifiche' && D.some((x) => valido(numero(x)))) {
+              d.giri.forEach((g) => {
+                if (g.dur !== null && !g.canc && g.s >= f.ini - 2 && g.s < f.fin) { g.canc = true; g.cancT = g.end !== null ? g.end : g.s + g.dur; ricostruiti++; }
+              });
+            }
+            return;
+          }
           const inFase = d.giri.filter((g) => g.s >= f.ini - 2 && g.s < f.fin);
           const validi = inFase.filter((g) => g.dur !== null && !g.canc);
           const nostro = validi.length ? Math.min.apply(null, validi.map((g) => g.dur)) : null;
